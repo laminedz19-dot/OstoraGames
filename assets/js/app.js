@@ -25,7 +25,7 @@
    eyebrow.textContent="السنة الأولى متوسط · المقطع "+item.id;
    title.textContent=item.title;
    if(item.id===1){
-     const launch=document.createElement("a");launch.className="primary-link";launch.href="games/segment-1.html";launch.textContent="ابدأ الألعاب العشرين ←";resourceGrid.append(launch);
+     const launch=document.createElement("a");launch.className="primary-link";launch.href="games/segment-1.html";launch.textContent="ابدأ الأنشطة الـ22 ←";resourceGrid.append(launch);
    }
    item.topics.forEach((topic,index)=>{
      const card=document.createElement("article");card.className="resource-card";
