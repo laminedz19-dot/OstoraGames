@@ -23,8 +23,8 @@ const games=[
 ["كنز رتبة المقدار","قدّر النتيجة إلى أقرب عشرة","تقدير",(d)=>{let a=n(d,10,99),v=Math.round(a/10)*10;return q("قرّب "+a+" إلى أقرب عشرة",v,"إذا كان رقم الوحدات 5 أو أكثر نزيد العشرات بواحد.")}],
 ["المسألة اليومية","اختر العملية المناسبة للموقف","مسألة",(d)=>{let a=n(d,3,30),b=n(d,2,a-1);return q("مع ليلى "+a+" كراسًا، اشترت "+b+" أخرى. كم أصبح لديها؟",a+b,"كلمة «اشترت أخرى» تعني إضافة العددين.")}]
 ];
-function n(level,min,max){if(typeof max==="undefined"){max=level==="easy"?10:level==="medium"?50:200;min=1}else if(typeof min==="string"){level=min;min=1;max=level==="easy"?10:level==="medium"?50:200}return Math.floor(Math.random()*(max-min+1))+min}
-function dec(level){let max=level==="easy"?9:level==="medium"?30:90;return round(n(1,max*10)/10,1)}
+function n(level,min,max){const cap=level==="easy"?10:level==="medium"?50:200;if(max===undefined){max=cap;if(min===undefined)min=1}return Math.floor(Math.random()*(max-min+1))+min}
+function dec(level){let max=level==="easy"?9:level==="medium"?30:90;return round(n(level,1,max*10)/10,1)}
 function round(x,p){return Number(x.toFixed(p))}
 function fmt(x){return String(x).replace(".",",")}
 function q(prompt,answer,why,labels){return {prompt,answer,why,labels}}
