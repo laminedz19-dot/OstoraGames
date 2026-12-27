@@ -30,7 +30,10 @@ function dec(level){let max=level==="easy"?9:level==="medium"?30:90;return round
 function round(x,p){return Number(x.toFixed(p))}
 function fmt(x){return String(x).replace(".",",")}
 function q(prompt,answer,why,labels){return {prompt,answer,why,labels}}
-let current=0,level="easy",score=0,roundNo=1,question=null,locked=false;\nfunction bestKey(i){return "ostoragames-s1-best-"+i}\nfunction getBest(i){try{return Number(localStorage.getItem(bestKey(i))||0)}catch(e){return 0}}\nfunction saveBest(i,value){try{if(value>getBest(i))localStorage.setItem(bestKey(i),String(value))}catch(e){}}
+let current=0,level="easy",score=0,roundNo=1,question=null,locked=false; 
+function bestKey(i){return "ostoragames-s1-best-"+i} 
+function getBest(i){try{return Number(localStorage.getItem(bestKey(i))||0)}catch(e){return 0}} 
+function saveBest(i,value){try{if(value>getBest(i))localStorage.setItem(bestKey(i),String(value))}catch(e){}}
 const list=$("game-list"),play=$("play-area");
 games.forEach((g,i)=>{const b=document.createElement("button");b.className="level-card";b.type="button";const no=document.createElement("span");no.className="num";no.textContent=String(i+1).padStart(2,"0");const h=document.createElement("h3");h.textContent=g[0];const p=document.createElement("p");p.textContent=g[2]+" · "+g[1];b.append(no,h,p);b.addEventListener("click",()=>start(i));list.append(b)});
 function start(i){current=i;score=0;roundNo=1;$("score").textContent=score;$("best-score").textContent=getBest(i);$("next").textContent="السؤال التالي";$("active-title").textContent=games[i][0];$("game-number").textContent="اللعبة "+(i+1)+" من 22";$("mode-label").textContent=games[i][2];$("game-instruction").textContent=games[i][1];list.classList.add("hidden");play.classList.remove("hidden");newQuestion();play.scrollIntoView({behavior:"smooth"})}
