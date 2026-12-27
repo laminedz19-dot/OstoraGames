@@ -20,8 +20,24 @@ const rad=angle*Math.PI/180;add("line",{x1:cx,y1:cy,x2:cx+108*Math.cos(rad),y2:c
 add("circle",{cx,cy,r:4,fill:"#d97706"});
 area.append(svg);
 }
-function nextQ(){locked=false;current=Q[(game+round-1)%Q.length];if(game===1){const angle=[30,45,60,90,120,135,150][Math.floor(Math.random()*7)];const pool=[30,45,60,90,120,135,150].filter(x=>x!==angle).sort(()=>Math.random()-.5).slice(0,3);current=["ما قياس الزاوية الممثلة على المنقلة؟",angle+"°",[angle+"°",...pool.map(x=>x+"°")],"اقرأ التدريج الذي يمر به الضلع المائل، انطلاقًا من الصفر عند الضلع الأفقي."];}
-$("round").textContent=round;$("prompt").textContent=current[0];$("feedback").textContent="";const area=$("answer-area");area.replaceChildren();if(game===1)drawProtractor(Number(current[1].replace("°","")),area);current[2].slice().sort(()=>Math.random()-.5).forEach(v=>{const b=document.createElement("button");b.type="button";b.className="answer-option";b.textContent=v;b.onclick=()=>check(v,b);area.append(b)})}
+function drawReflection(area){
+const ns="http://www.w3.org/2000/svg",svg=document.createElementNS(ns,"svg");
+svg.setAttribute("viewBox","0 0 320 190");svg.setAttribute("role","img");svg.setAttribute("aria-label","رسم توضيحي للتناظر المحوري: النقطة P ومحور رأسي وأربع نقاط مرشحة");
+svg.classList.add("reflection-visual");
+const add=(tag,attrs)=>{const el=document.createElementNS(ns,tag);Object.entries(attrs).forEach(([k,v])=>el.setAttribute(k,String(v)));svg.append(el);return el};
+for(let x=30;x<=290;x+=20)add("line",{x1:x,y1:12,x2:x,y2:178,stroke:"currentColor",opacity:.12});
+for(let y=20;y<=180;y+=20)add("line",{x1:20,y1:y,x2:300,y2:y,stroke:"currentColor",opacity:.12});
+add("line",{x1:160,y1:8,x2:160,y2:180,stroke:"#69e0bd","stroke-width":3,"stroke-dasharray":"6 5"});
+add("text",{x:170,y:18,fill:"#69e0bd","font-size":11}).textContent="محور التناظر";
+add("line",{x1:100,y1:90,x2:220,y2:90,stroke:"#86b9ff","stroke-width":2,"stroke-dasharray":"4 4"});
+add("circle",{cx:100,cy:90,r:6,fill:"#86b9ff"});
+add("text",{x:88,y:78,fill:"currentColor","font-size":14,"font-weight":"bold"}).textContent="P";
+const points=[["A",220,90],["B",220,120],["C",200,60],["D",190,90]];
+points.forEach(([label,x,y])=>{add("circle",{cx:x,cy:y,r:5,fill:"#f59e0b"});add("text",{x:x+9,y:y-8,fill:"currentColor","font-size":13,"font-weight":"bold"}).textContent=label});
+area.append(svg);
+}
+function nextQ(){locked=false;current=Q[(game+round-1)%Q.length];if(game===10||game===11){current=["ما النقطة التي تمثل نظير P بالنسبة إلى محور التناظر؟","A",["A","B","C","D"],"النظير يقع في الجهة المقابلة للمحور وعلى البعد نفسه منه، وعلى الاستقامة العمودية عليه."];}if(game===1){const angle=[30,45,60,90,120,135,150][Math.floor(Math.random()*7)];const pool=[30,45,60,90,120,135,150].filter(x=>x!==angle).sort(()=>Math.random()-.5).slice(0,3);current=["ما قياس الزاوية الممثلة على المنقلة؟",angle+"°",[angle+"°",...pool.map(x=>x+"°")],"اقرأ التدريج الذي يمر به الضلع المائل، انطلاقًا من الصفر عند الضلع الأفقي."];}
+$("round").textContent=round;$("prompt").textContent=current[0];$("feedback").textContent="";const area=$("answer-area");area.replaceChildren();if(game===1)drawProtractor(Number(current[1].replace("°","")),area);if(game===10||game===11)drawReflection(area);current[2].slice().sort(()=>Math.random()-.5).forEach(v=>{const b=document.createElement("button");b.type="button";b.className="answer-option";b.textContent=v;b.onclick=()=>check(v,b);area.append(b)})}
 function check(v,b){if(locked)return;locked=true;if(v===current[1]){score+=10;$("score").textContent=score;if(score>best())try{localStorage.setItem("ostoragames-s4-"+game,String(score))}catch(e){}$("best-score").textContent=best();$("feedback").textContent="إجابة صحيحة! "+current[3];b.classList.add("correct")}else{$("feedback").textContent="الإجابة الصحيحة: "+current[1]+". "+current[3];b.classList.add("wrong")}}
 $("next").onclick=()=>{if(finished){score=0;round=1;finished=false;$("score").textContent=0;$("next").textContent="السؤال التالي";nextQ();return;}if(!locked){$("feedback").textContent="أجب عن السؤال الحالي أولًا.";return;}if(round===10){finished=true;$("feedback").textContent="انتهت الجولة! نتيجتك "+score+" من 100. أفضل نتيجة: "+best();$("next").textContent="إعادة الجولة";return;}round++;nextQ()};
 $("hint").onclick=()=>{$("feedback").textContent="تلميح: "+current[3]};
