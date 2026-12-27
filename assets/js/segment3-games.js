@@ -26,15 +26,15 @@ const A=[
 ["اختبار المكتسبات","تقويم شامل للمقطع",()=>A[r(0,20)][2]()]
 ];
 function Q(prompt,answer,why,labels){return {prompt,answer,why,labels}}
-let game=0,score=0,round=1,question,locked=false;
+let game=0,score=0,round=1,question,locked=false,finished=false;
 const list=$("game-list"),play=$("play-area");
 A.forEach((g,i)=>{let b=document.createElement("button");b.className="level-card";b.type="button";let n=document.createElement("span");n.className="num";n.textContent=String(i+1).padStart(2,"0");let h=document.createElement("h3");h.textContent=g[0];let p=document.createElement("p");p.textContent=g[1];b.append(n,h,p);b.onclick=()=>start(i);list.append(b)});
 function best(){try{return Number(localStorage.getItem("ostoragames-s3-best-"+game)||0)}catch(e){return 0}}
-function start(i){game=i;score=0;round=1;$("score").textContent=0;$("best-score").textContent=best();$("active-title").textContent=A[i][0];$("game-number").textContent="اللعبة "+(i+1)+" من 22";$("game-instruction").textContent=A[i][1];$("mode-label").textContent="الأعداد الطبيعية والعشرية";list.classList.add("hidden");play.classList.remove("hidden");nextQ();play.scrollIntoView({behavior:"smooth"})}
+function start(i){game=i;score=0;round=1;finished=false;$("next").textContent="السؤال التالي";$("score").textContent=0;$("best-score").textContent=best();$("active-title").textContent=A[i][0];$("game-number").textContent="اللعبة "+(i+1)+" من 22";$("game-instruction").textContent=A[i][1];$("mode-label").textContent="الأعداد الطبيعية والعشرية";list.classList.add("hidden");play.classList.remove("hidden");nextQ();play.scrollIntoView({behavior:"smooth"})}
 function opts(){if(question.labels)return [...question.labels].sort(()=>Math.random()-.5);let s=new Set([question.answer]);while(s.size<4){let d=r(1,Math.max(3,Math.ceil(Math.abs(question.answer)*.2)));s.add(Math.round((question.answer+(Math.random()>.5?d:-d))*1000)/1000)}return [...s].sort(()=>Math.random()-.5)}
 function nextQ(){locked=false;question=A[game][2]();$("round").textContent=round;$("prompt").textContent=question.prompt;$("feedback").textContent="";let area=$("answer-area");area.replaceChildren();opts().forEach(v=>{let b=document.createElement("button");b.className="answer-option";b.type="button";b.textContent=String(v).replace(".",",");b.onclick=()=>check(v,b);area.append(b)})}
 function check(v,b){if(locked)return;locked=true;let ok=typeof question.answer==="number"?Math.abs(Number(v)-question.answer)<.001:v===question.answer;if(ok){score+=10;$("score").textContent=score;if(score>best())try{localStorage.setItem("ostoragames-s3-best-"+game,score)}catch(e){}$("best-score").textContent=best();$("feedback").textContent="إجابة صحيحة! "+question.why;b.classList.add("correct")}else{$("feedback").textContent="ليست صحيحة. "+question.why+" الإجابة: "+question.answer;b.classList.add("wrong")}}
-$("next").onclick=()=>{if(round===10){$("feedback").textContent="انتهت الجولة! نتيجتك "+score+" من 100.";round=1}else round++;nextQ()};
+$("next").onclick=()=>{if(finished){score=0;round=1;finished=false;$("score").textContent=0;$("next").textContent="السؤال التالي";nextQ();return;}if(!locked){$("feedback").textContent="أجب عن السؤال الحالي أولًا.";return;}if(round===10){finished=true;$("feedback").textContent="انتهت الجولة! نتيجتك "+score+" من 100. أفضل نتيجة: "+best();$("next").textContent="إعادة الجولة";return;}round++;nextQ()};
 $("hint").onclick=()=>{$("feedback").textContent="تلميح: "+question.why};
 $("back-list").onclick=()=>{play.classList.add("hidden");list.classList.remove("hidden");list.scrollIntoView({behavior:"smooth"})};
 })();
