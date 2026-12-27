@@ -43,5 +43,5 @@ function answer(value,button){if(locked)return;locked=true;const correct=typeof 
 $("next").addEventListener("click",()=>{if(finished){score=0;roundNo=1;finished=false;$("score").textContent=0;$("next").textContent="السؤال التالي";newQuestion();return;}if(!locked){$("feedback").textContent="أجب عن السؤال الحالي أولًا.";return;}if(roundNo>=10){finished=true;$("next").textContent="جولة جديدة";$("feedback").textContent="انتهت الجولة! نتيجتك "+score+" من 100. أفضل نتيجة لهذه اللعبة: "+getBest(current)+".";return;}roundNo++;$("next").textContent="السؤال التالي";newQuestion()});
 $("hint").addEventListener("click",()=>{$("feedback").textContent="تلميح: "+question.why});
 $("back-list").addEventListener("click",()=>{play.classList.add("hidden");list.classList.remove("hidden");list.scrollIntoView({behavior:"smooth"})});
-document.querySelectorAll("[data-level]").forEach(b=>b.addEventListener("click",()=>{level=b.dataset.level;document.querySelectorAll("[data-level]").forEach(x=>x.classList.toggle("selected",x===b));roundNo=1;newQuestion()}));
+document.querySelectorAll("[data-level]").forEach(b=>b.addEventListener("click",()=>{level=b.dataset.level;finished=false;$("next").textContent="السؤال التالي";document.querySelectorAll("[data-level]").forEach(x=>x.classList.toggle("selected",x===b));roundNo=1;newQuestion()}));
 })();
