@@ -79,8 +79,8 @@ jobs:
             throw new Error('Triangle perimeter activity must generate valid triangle side lengths.');
           }
           const segment4 = fs.readFileSync('assets/js/segment4-games.js', 'utf8');
-          const names = segment4.match(/const N=(\\[[\\s\\S]*?\\]),Q=/);
-          const questions = segment4.match(/Q=(\\[[\\s\\S]*?\\]);\\s*let game=/);
+          const names = segment4.match(/const N=(\[[\s\S]*?\]),Q=/);
+          const questions = segment4.match(/Q=(\[[\s\S]*?\]);\s*let game=/);
           if (!names || !questions) throw new Error('Segment 4 activity bank could not be parsed.');
           const activityNames = JSON.parse(names[1]);
           const questionBank = JSON.parse(questions[1]);
