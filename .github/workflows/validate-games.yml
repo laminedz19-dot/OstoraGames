@@ -20,14 +20,22 @@ jobs:
           node --check assets/js/segment1-games.js
           node --check assets/js/segment2-games.js
           node --check assets/js/segment3-games.js
+          node --check assets/js/segment4-games.js
+          node --check assets/js/segment5-games.js
+          node --check assets/js/segment6-games.js
+          node --check assets/js/segment7-games.js
       - name: Check segment pages and scripts
         run: |
           test -f games/segment-1.html
           test -f games/segment-2.html
           test -f games/segment-3.html
+          test -f games/segment-4.html
+          test -f games/segment-5.html
+          test -f games/segment-6.html
+          test -f games/segment-7.html
           node - <<'NODE'
           const fs = require('fs');
-          for (let i = 1; i <= 3; i++) {
+          for (let i = 1; i <= 7; i++) {
             const js = fs.readFileSync('assets/js/segment' + i + '-games.js', 'utf8');
             const html = fs.readFileSync('games/segment-' + i + '.html', 'utf8');
             for (const id of ['game-list','play-area','game-number','active-title','back-list','mode-label','score','best-score','round','game-instruction','prompt','answer-area','feedback','hint','next']) {
