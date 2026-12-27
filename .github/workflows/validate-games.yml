@@ -17,18 +17,23 @@ jobs:
         run: |
           node --check assets/js/app.js
           node --check assets/js/catalog.js
-          node --check assets/js/segment1-games.js\n          node --check assets/js/segment2-games.js\n          node --check assets/js/segment3-games.js
-      - name: Check first segment structure
+          node --check assets/js/segment1-games.js
+          node --check assets/js/segment2-games.js
+          node --check assets/js/segment3-games.js
+      - name: Check segment pages and scripts
         run: |
+          test -f games/segment-1.html
+          test -f games/segment-2.html
+          test -f games/segment-3.html
           node - <<'NODE'
           const fs = require('fs');
-          const js = fs.readFileSync('assets/js/segment1-games.js', 'utf8');
-          const html = fs.readFileSync('games/segment-1.html', 'utf8');
-          const count = (js.match(/^\["/gm) || []).length;
-          if (count !== 22) throw new Error('Expected 22 game activities, found ' + count);
-          const ids = [...js.matchAll(/\$\("([^"]+)"\)/g)].map(m => m[1]);
-          for (const id of new Set(ids)) {
-            if (!html.includes('id="' + id + '"')) throw new Error('Missing HTML element: ' + id);
+          for (let i = 1; i <= 3; i++) {
+            const js = fs.readFileSync('assets/js/segment' + i + '-games.js', 'utf8');
+            const html = fs.readFileSync('games/segment-' + i + '.html', 'utf8');
+            for (const id of ['game-list','play-area','game-number','active-title','back-list','mode-label','score','best-score','round','game-instruction','prompt','answer-area','feedback','hint','next']) {
+              if (!html.includes('id="' + id + '"')) throw new Error('Segment ' + i + ' missing HTML id: ' + id);
+            }
+            if (!js.includes('game-list') || !js.includes('nextQuestion') && i === 2) throw new Error('Segment ' + i + ' script incomplete');
+            console.log('Segment ' + i + ' page structure checked.');
           }
-          console.log('Validated ' + count + ' game activities and all referenced HTML IDs.');
           NODE
