@@ -17,7 +17,7 @@ jobs:
         run: |
           node --check assets/js/app.js
           node --check assets/js/catalog.js
-          node --check assets/js/segment1-games.js
+          node --check assets/js/segment1-games.js\n          node --check assets/js/segment2-games.js\n          node --check assets/js/segment3-games.js
       - name: Check first segment structure
         run: |
           node - <<'NODE'
