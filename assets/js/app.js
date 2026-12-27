@@ -24,7 +24,7 @@
    resourceGrid.replaceChildren();
    eyebrow.textContent="السنة الأولى متوسط · المقطع "+item.id;
    title.textContent=item.title;
-   if(item.id>=1 && item.id<=3){
+   if(item.id>=1 && item.id<=7){
      const launch=document.createElement("a");launch.className="primary-link";
      launch.href="games/segment-"+item.id+".html";
      launch.textContent="ابدأ الأنشطة الـ22 ←";resourceGrid.append(launch);
