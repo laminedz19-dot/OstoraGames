@@ -24,14 +24,16 @@
    resourceGrid.replaceChildren();
    eyebrow.textContent="السنة الأولى متوسط · المقطع "+item.id;
    title.textContent=item.title;
-   if(item.id===1){
-     const launch=document.createElement("a");launch.className="primary-link";launch.href="games/segment-1.html";launch.textContent="ابدأ الأنشطة الـ22 ←";resourceGrid.append(launch);
+   if(item.id===1 || item.id===2){
+     const launch=document.createElement("a");launch.className="primary-link";
+     launch.href="games/segment-"+item.id+".html";
+     launch.textContent="ابدأ الأنشطة الـ22 ←";resourceGrid.append(launch);
    }
    item.topics.forEach((topic,index)=>{
      const card=document.createElement("article");card.className="resource-card";
      const num=document.createElement("span");num.className="num";num.textContent=String(index+1).padStart(2,"0");
      const wrap=document.createElement("span");const h=document.createElement("h3");h.textContent=topic;
-     const p=document.createElement("p");p.textContent=item.id===1?"تدريبات مرتبطة بألعاب المقطع الأول.":"سيضاف محتوى هذا المورد في مرحلة لاحقة.";
+     const p=document.createElement("p");p.textContent=item.id<=2?"تدريبات وألعاب تفاعلية مرتبطة بموارد هذا المقطع.":"سيضاف محتوى هذا المورد في مرحلة لاحقة.";
      wrap.append(h,p);card.append(num,wrap);resourceGrid.append(card);
    });
    const back=document.createElement("button");back.className="text-button";back.type="button";back.textContent="← العودة إلى المقاطع";back.addEventListener("click",()=>showLevel(1));resourceGrid.append(back);
