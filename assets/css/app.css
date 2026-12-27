@@ -19,3 +19,6 @@
 /* Rectangle diagrams for perimeter and area practice */
 .rectangle-measure-visual{display:block;width:min(100%,420px);height:auto;margin:12px auto 20px;color:var(--text)}
 .rectangle-measure-visual text{font-family:Tahoma,Arial,sans-serif;font-weight:600}
+
+/* Spatial cuboid visualization */
+.cuboid-visual-wrap{margin:14px auto 20px;padding:14px 10px 8px;border:1px solid var(--line);border-radius:14px;background:#091a2a;max-width:520px}.cuboid-visual{display:block;width:min(100%,380px);height:auto;margin:auto;overflow:visible}.cuboid-visual polygon{stroke:#69e0bd;stroke-width:2.5;stroke-linejoin:round}.cuboid-front{fill:#1b4960}.cuboid-top{fill:#28627a}.cuboid-side{fill:#174055}.cuboid-hidden{fill:none;stroke:#9bb5c7;stroke-width:1.8;stroke-dasharray:5 5;opacity:.8}.cuboid-dimension{fill:none;stroke:#f4c96b;stroke-width:2}.cuboid-visual text{fill:#f4c96b;font:600 12px Tahoma,Arial,sans-serif}.cuboid-caption{text-align:center;color:var(--muted);font-size:12px;margin:4px 0 0}
