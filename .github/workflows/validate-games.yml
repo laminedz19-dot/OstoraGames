@@ -87,6 +87,13 @@ jobs:
           if (activityNames.length !== 22 || questionBank.length !== 22) {
             throw new Error('Segment 4 must contain exactly 22 matching activity names and questions.');
           }
+          questionBank.forEach((question, index) => {
+            if (!Array.isArray(question) || question.length !== 4 || !question[0] ||
+                !Array.isArray(question[2]) || !question[2].length ||
+                !question[2].some(choice => String(choice) === String(question[1]))) {
+              throw new Error('Segment 4, activity ' + (index + 1) + ': invalid question or answer choices.');
+            }
+          });
           if (!segment4.includes('const currentIndex=(game+round-1)%N.length') ||
               !segment4.includes('$("active-title").textContent=N[currentIndex]')) {
             throw new Error('Segment 4 must update the displayed activity title as questions rotate.');
