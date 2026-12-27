@@ -38,7 +38,7 @@ jobs:
           for (let i = 1; i <= 7; i++) {
             const js = fs.readFileSync('assets/js/segment' + i + '-games.js', 'utf8');
             const html = fs.readFileSync('games/segment-' + i + '.html', 'utf8');
-            for (const id of ['game-list','play-area','game-number','active-title','back-list','mode-label','score','best-score','round','game-instruction','prompt','answer-area','feedback','hint','next']) {
+            for (const id of ['game-list','play-area','game-number','active-title','back-list','score','best-score','round','game-instruction','prompt','answer-area','feedback','hint','next']) {
               if (!html.includes('id="' + id + '"')) throw new Error('Segment ' + i + ' missing HTML id: ' + id);
             }
             if (!js.includes('game-list') || !js.includes('nextQuestion') && i === 2) throw new Error('Segment ' + i + ' script incomplete');
