@@ -49,3 +49,24 @@ jobs:
             console.log('Segment ' + i + ' page structure and DOM references checked.');
           }
           NODE
+      - name: Validate structured activity banks
+        run: |
+          node - <<'NODE'
+          const fs = require('fs');
+          for (const segment of [5, 6, 7]) {
+            const source = fs.readFileSync('assets/js/segment' + segment + '-games.js', 'utf8');
+            const match = source.match(/const G=(\[[\s\S]*?\]),\$\s*=/);
+            if (!match) throw new Error('Segment ' + segment + ': activity bank could not be parsed.');
+            const games = JSON.parse(match[1]);
+            if (games.length !== 22) throw new Error('Segment ' + segment + ': expected 22 activities, found ' + games.length);
+            games.forEach((game, index) => {
+              if (!game.name || !game.prompt || !Array.isArray(game.choices) || !game.choices.length) {
+                throw new Error('Segment ' + segment + ', activity ' + (index + 1) + ': missing name, prompt, or choices.');
+              }
+              if (!game.choices.some(choice => String(choice) === String(game.answer))) {
+                throw new Error('Segment ' + segment + ', activity ' + (index + 1) + ': answer is absent from choices.');
+              }
+            });
+            console.log('Segment ' + segment + ': 22 activities and answer choices validated.');
+          }
+          NODE
