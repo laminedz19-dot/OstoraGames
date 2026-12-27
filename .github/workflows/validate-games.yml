@@ -41,7 +41,11 @@ jobs:
             for (const id of ['game-list','play-area','game-number','active-title','back-list','score','best-score','round','game-instruction','prompt','answer-area','feedback','hint','next']) {
               if (!html.includes('id="' + id + '"')) throw new Error('Segment ' + i + ' missing HTML id: ' + id);
             }
-            if (!js.includes('game-list') || !js.includes('nextQuestion') && i === 2) throw new Error('Segment ' + i + ' script incomplete');
-            console.log('Segment ' + i + ' page structure checked.');
+            const referencedIds = [...js.matchAll(/\$\(["']([^"']+)["']\)/g)].map(match => match[1]);
+            for (const id of new Set(referencedIds)) {
+              if (!html.includes('id="' + id + '"')) throw new Error('Segment ' + i + ' script references missing HTML id: ' + id);
+            }
+            if (!js.includes('game-list') || !js.includes('next') ) throw new Error('Segment ' + i + ' script incomplete');
+            console.log('Segment ' + i + ' page structure and DOM references checked.');
           }
           NODE
