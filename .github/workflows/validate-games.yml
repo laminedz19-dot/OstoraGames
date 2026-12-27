@@ -70,3 +70,26 @@ jobs:
             console.log('Segment ' + segment + ': 22 activities and answer choices validated.');
           }
           NODE
+      - name: Check pedagogical invariants
+        run: |
+          node - <<'NODE'
+          const fs = require('fs');
+          const segment2 = fs.readFileSync('assets/js/segment2-games.js', 'utf8');
+          if (!segment2.includes('while(a+b<=c||a+c<=b||b+c<=a)')) {
+            throw new Error('Triangle perimeter activity must generate valid triangle side lengths.');
+          }
+          const segment4 = fs.readFileSync('assets/js/segment4-games.js', 'utf8');
+          const names = segment4.match(/const N=(\\[[\\s\\S]*?\\]),Q=/);
+          const questions = segment4.match(/Q=(\\[[\\s\\S]*?\\]);\\s*let game=/);
+          if (!names || !questions) throw new Error('Segment 4 activity bank could not be parsed.');
+          const activityNames = JSON.parse(names[1]);
+          const questionBank = JSON.parse(questions[1]);
+          if (activityNames.length !== 22 || questionBank.length !== 22) {
+            throw new Error('Segment 4 must contain exactly 22 matching activity names and questions.');
+          }
+          if (!segment4.includes('const currentIndex=(game+round-1)%N.length') ||
+              !segment4.includes('$("active-title").textContent=N[currentIndex]')) {
+            throw new Error('Segment 4 must update the displayed activity title as questions rotate.');
+          }
+          console.log('Triangle geometry and segment 4 activity/title alignment checked.');
+          NODE
