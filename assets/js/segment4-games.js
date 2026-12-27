@@ -7,7 +7,21 @@ const list=$("game-list"),play=$("play-area");
 N.forEach((name,i)=>{const b=document.createElement("button");b.type="button";b.className="level-card";const no=document.createElement("span");no.className="num";no.textContent=String(i+1).padStart(2,"0");const h=document.createElement("h3");h.textContent=name;const p=document.createElement("p");p.textContent="نشاط تفاعلي في الزوايا والتناظر المحوري";b.append(no,h,p);b.onclick=()=>start(i);list.append(b)});
 function best(){try{return Number(localStorage.getItem("ostoragames-s4-"+game)||0)}catch(e){return 0}}
 function start(i){game=i;score=0;round=1;finished=false;$("next").textContent="السؤال التالي";$("score").textContent="0";$("best-score").textContent=best();$("active-title").textContent=N[i];$("game-number").textContent="اللعبة "+(i+1)+" من 22";$("game-instruction").textContent="اختر الإجابة الصحيحة، واستفد من التلميح عند الحاجة.";list.classList.add("hidden");play.classList.remove("hidden");nextQ();play.scrollIntoView({behavior:"smooth"})}
-function nextQ(){locked=false;current=Q[(game+round-1)%Q.length];$("round").textContent=round;$("prompt").textContent=current[0];$("feedback").textContent="";const area=$("answer-area");area.replaceChildren();current[2].slice().sort(()=>Math.random()-.5).forEach(v=>{const b=document.createElement("button");b.type="button";b.className="answer-option";b.textContent=v;b.onclick=()=>check(v,b);area.append(b)})}
+function drawProtractor(angle,area){
+const ns="http://www.w3.org/2000/svg",svg=document.createElementNS(ns,"svg");
+svg.setAttribute("viewBox","0 0 320 190");svg.setAttribute("role","img");svg.setAttribute("aria-label","منقلة نصف دائرية تعرض زاوية قياسها غير مكتوب");
+svg.classList.add("protractor-visual");
+const add=(tag,attrs,parent=svg)=>{const el=document.createElementNS(ns,tag);Object.entries(attrs).forEach(([k,v])=>el.setAttribute(k,String(v)));parent.append(el);return el};
+const cx=160,cy=158;
+add("path",{d:"M50 158 A110 110 0 0 1 270 158",fill:"none",stroke:"currentColor","stroke-width":2});
+add("line",{x1:35,y1:158,x2:285,y2:158,stroke:"currentColor","stroke-width":2});
+for(let a=0;a<=180;a+=10){const rad=a*Math.PI/180,r1=a%30===0?91:100,r2=110,x1=cx+r1*Math.cos(rad),y1=cy-r1*Math.sin(rad),x2=cx+r2*Math.cos(rad),y2=cy-r2*Math.sin(rad);add("line",{x1,y1,x2,y2,stroke:"currentColor","stroke-width":a%30===0?1.8:1,opacity:a%30===0?1:.65});if(a%30===0){const tx=cx+78*Math.cos(rad),ty=cy-78*Math.sin(rad);add("text",{x:tx,y:ty+4,"text-anchor":"middle","font-size":11,fill:"currentColor"},svg).textContent=String(a)}}
+const rad=angle*Math.PI/180;add("line",{x1:cx,y1:cy,x2:cx+108*Math.cos(rad),y2:cy-108*Math.sin(rad),stroke:"#d97706","stroke-width":4,"stroke-linecap":"round"});
+add("circle",{cx,cy,r:4,fill:"#d97706"});
+area.append(svg);
+}
+function nextQ(){locked=false;current=Q[(game+round-1)%Q.length];if(game===1){const angle=[30,45,60,90,120,135,150][Math.floor(Math.random()*7)];const pool=[30,45,60,90,120,135,150].filter(x=>x!==angle).sort(()=>Math.random()-.5).slice(0,3);current=["ما قياس الزاوية الممثلة على المنقلة؟",angle+"°",[angle+"°",...pool.map(x=>x+"°")],"اقرأ التدريج الذي يمر به الضلع المائل، انطلاقًا من الصفر عند الضلع الأفقي."];}
+$("round").textContent=round;$("prompt").textContent=current[0];$("feedback").textContent="";const area=$("answer-area");area.replaceChildren();if(game===1)drawProtractor(Number(current[1].replace("°","")),area);current[2].slice().sort(()=>Math.random()-.5).forEach(v=>{const b=document.createElement("button");b.type="button";b.className="answer-option";b.textContent=v;b.onclick=()=>check(v,b);area.append(b)})}
 function check(v,b){if(locked)return;locked=true;if(v===current[1]){score+=10;$("score").textContent=score;if(score>best())try{localStorage.setItem("ostoragames-s4-"+game,String(score))}catch(e){}$("best-score").textContent=best();$("feedback").textContent="إجابة صحيحة! "+current[3];b.classList.add("correct")}else{$("feedback").textContent="الإجابة الصحيحة: "+current[1]+". "+current[3];b.classList.add("wrong")}}
 $("next").onclick=()=>{if(finished){score=0;round=1;finished=false;$("score").textContent=0;$("next").textContent="السؤال التالي";nextQ();return;}if(!locked){$("feedback").textContent="أجب عن السؤال الحالي أولًا.";return;}if(round===10){finished=true;$("feedback").textContent="انتهت الجولة! نتيجتك "+score+" من 100. أفضل نتيجة: "+best();$("next").textContent="إعادة الجولة";return;}round++;nextQ()};
 $("hint").onclick=()=>{$("feedback").textContent="تلميح: "+current[3]};
