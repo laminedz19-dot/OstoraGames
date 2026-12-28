@@ -33,8 +33,6 @@
 - `assets/js/segment1-games.js` إلى `segment7-games.js`: بنوك الأنشطة ومنطق اللعب.
 - `.github/workflows/validate-games.yml`: فحوص بناء وبنية الملفات وبنوك الأسئلة.
 
-## نشر نسخة الويب
-أُضيف سير عمل GitHub Actions في `.github/workflows/deploy-pages.yml` لنشر نسخة الويب تلقائيًا عند تحديث الفرع `main`. يتطلب النشر أن تكون GitHub Pages مهيأة لاستخدام GitHub Actions من إعدادات المستودع. بعد نجاح النشر يكون الرابط المتوقع: https://laminedz19-dot.github.io/OstoraGames/
 
 ## التحقق
 تُنفّذ GitHub Actions فحص صياغة JavaScript، ووجود صفحات المقاطع ومعرّفات DOM المطلوبة، وبنية بنوك الأنشطة المنظمة في المقاطع 5–7.
