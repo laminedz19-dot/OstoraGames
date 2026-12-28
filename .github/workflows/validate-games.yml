@@ -996,3 +996,64 @@ jobs:
           if (total !== 462) throw new Error('Expected 462 structured activities, found ' + total + '.');
           console.log('All 462 structured activities in grades 2–4 have valid, unique answer choices.');
           NODE
+
+      - name: Validate high-risk algebra, proportionality, statistics, and geometry facts
+        run: |
+          node - <<'NODE'
+          const fs = require('fs');
+          const cases = [
+            ['assets/js/grade3-segment5-games.js', {
+              'ضرب متباينة في عدد سالب': '−2x > −6',
+              'حل متباينة بالضرب': 'x > 5',
+              'حل معادلة بأقواس': 'x = 3'
+            }],
+            ['assets/js/grade4-segment2-games.js', {
+              'مبرهنة طاليس': 'AD/AB = AE/AC = DE/BC',
+              'عكس مبرهنة طاليس': 'DE يوازي BC',
+              'حساب الجيب': '0,6',
+              'حساب جيب التمام': '0,8',
+              'حساب الظل': '0,75',
+              'التحقق من مثلث قائم': '8 cm'
+            }],
+            ['assets/js/grade4-segment3-games.js', {
+              'المتطابقة الشهيرة الأولى': 'a² + 2ab + b²',
+              'المتطابقة الشهيرة الثانية': 'a² − 2ab + b²',
+              'متراجحة بمعامل سالب': 'x > −4',
+              'تحليل ثم حل': 'x = −4 أو x = 4'
+            }],
+            ['assets/js/grade4-segment5-games.js', {
+              'حل جملة بالحذف': '(4 ؛ 3)',
+              'الدالة الخطية': 'f(x)=ax',
+              'الدالة التآلفية': 'f(x)=ax+b',
+              'معامل التوجيه': '−2'
+            }],
+            ['assets/js/grade4-segment6-games.js', {
+              'متوسط سلسلة بتكرارات': '1,75',
+              'وسيط عدد زوجي من القيم': '5',
+              'المتوسط المرجح': '13',
+              'التواتر المتجمع': '0,6'
+            }],
+            ['assets/js/grade4-segment7-games.js', {
+              'علاقة الزاويتين': 'المحيطية نصف المركزية',
+              'حجم الكرة': '(4/3)πr³',
+              'مساحة سطح الكرة': '4πr²',
+              'تأثير مضاعفة نصف القطر على المساحة': '4',
+              'تأثير مضاعفة نصف القطر على الحجم': '8'
+            }]
+          ];
+          for (const [path, expected] of cases) {
+            const source = fs.readFileSync(path, 'utf8');
+            const match = source.match(/const G=(\[[\s\S]*?\]),\s*\$=/);
+            if (!match) throw new Error(path + ': could not parse activity bank.');
+            const games = JSON.parse(match[1]);
+            const byName = Object.fromEntries(games.map(game => [game.name, game]));
+            for (const [name, answer] of Object.entries(expected)) {
+              const game = byName[name];
+              if (!game || game.answer !== answer || !game.choices.includes(answer) ||
+                  typeof game.explanation !== 'string' || game.explanation.length < 35) {
+                throw new Error(path + ': failed mathematical invariant for "' + name + '".');
+              }
+            }
+          }
+          console.log('Critical algebra, Thales, trigonometry, statistics, rotation, and sphere facts validated.');
+          NODE
