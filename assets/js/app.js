@@ -51,7 +51,7 @@
      const card=document.createElement("article");card.className="resource-card";
      const num=document.createElement("span");num.className="num";num.textContent=String(index+1).padStart(2,"0");
      const wrap=document.createElement("span");const h=document.createElement("h3");h.textContent=topic;
-     const p=document.createElement("p");p.textContent=selectedLevel===1?"تدريبات وألعاب تفاعلية مرتبطة بموارد هذا المقطع.":"مورد تعليمي ضمن المقطع؛ لم تُنشر له لعبة بعد.";
+     const p=document.createElement("p");p.textContent=(selectedLevel===1||selectedLevel===2||(selectedLevel===3&&item.id===1))?"تدريبات وألعاب تفاعلية مرتبطة بموارد هذا المقطع.":"مورد تعليمي ضمن المقطع؛ لم تُنشر له لعبة بعد.";
      wrap.append(h,p);card.append(num,wrap);resourceGrid.append(card);
    });
    const back=document.createElement("button");back.className="text-button";back.type="button";back.textContent="← العودة إلى المقاطع";back.addEventListener("click",()=>showLevel(selectedLevel));resourceGrid.append(back);
