@@ -43,6 +43,16 @@ if(panel&&!panel.querySelector(".arcade-banner")){
  const pad=document.createElement("span");pad.className="arcade-banner-pad";pad.append(svg("pad","وحدة تحكم إلكترونية"));
  banner.append(copy,mascot,ball,pad);panel.prepend(banner);
 }
+const feedback=document.getElementById("feedback"),gamePanel=document.querySelector(".game-panel");
+if(feedback&&gamePanel){
+ const celebrate=()=>{
+  const message=feedback.textContent||"";
+  if(/إجابة صحيحة|أحسنت|انتهت الجولة/.test(message)){
+   gamePanel.classList.remove("goal-scored");void gamePanel.offsetWidth;gamePanel.classList.add("goal-scored");
+  }
+ };
+ new MutationObserver(celebrate).observe(feedback,{childList:true,characterData:true,subtree:true});
+}
 const list=document.getElementById("game-list");
 if(list){
  const decorate=()=>list.querySelectorAll(".activity-card").forEach((card,i)=>decorateCard(card,i));
