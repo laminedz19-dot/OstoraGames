@@ -9,7 +9,7 @@
 - السنة الأولى متوسط: 7 مقاطع متاحة، و22 نشاطًا في كل مقطع (154 نشاطًا).
 - السنة الثانية متوسط: المقاطع السبعة متاحة، وفي كل منها 22 نشاطًا (154 نشاطًا).
 - السنة الثالثة متوسط: المقاطع السبعة متاحة وفي كل منها 22 نشاطًا (154 نشاطًا).
-- السنة الرابعة متوسط: المقطع الأول متاح وفيه 22 نشاطًا؛ المقاطع 2–7 قيد الإعداد.
+- السنة الرابعة متوسط: المقطعان 1 و2 متاحان وفي كل منهما 22 نشاطًا (44 نشاطًا)؛ المقاطع 3–7 قيد الإعداد.
 - المقاطع تشمل الأعداد الطبيعية والعشرية، الهندسة المستوية، القسمة، الزوايا والتناظر، الكسور والحساب الحرفي، التناسبية وتنظيم المعطيات، ومتوازي المستطيلات.
 - السنوات الثانية والثالثة والرابعة متوسط ظاهرة في الفهرس، لكن محتواها لم يُنشر بعد.
 
@@ -26,7 +26,7 @@
 - `docs/curriculum-sources.md`: مصادر خرائط المقاطع وحدود اعتمادها.
 - `assets/js/app.js`: التنقل وعرض الموارد.
 - `games/segment-1.html` إلى `games/segment-7.html`: صفحات السنة الأولى.
-- `games/grade4-segment-1.html`: لعبة المقطع الأول للسنة الرابعة.
+- `games/grade4-segment-1.html` و`games/grade4-segment-2.html`: لعبتا المقطعين الأول والثاني للسنة الرابعة.
 - `games/grade3-segment-1.html` و`games/grade3-segment-2.html` و`games/grade3-segment-3.html` و`games/grade3-segment-4.html` و`games/grade3-segment-5.html` و`games/grade3-segment-6.html` و`games/grade3-segment-7.html`: ألعاب المقاطع السبعة للسنة الثالثة.
 - `games/grade2-segment-1.html` و`grade2-segment-2.html` و`grade2-segment-3.html` و`grade2-segment-4.html` و`grade2-segment-5.html` و`grade2-segment-6.html` و`grade2-segment-7.html`: ألعاب المقاطع السبعة للسنة الثانية.
 - `assets/js/segment1-games.js` إلى `segment7-games.js`: بنوك الأنشطة ومنطق اللعب.
