@@ -498,15 +498,16 @@ jobs:
           const byName = Object.fromEntries(games.map(game => [game.name, game]));
           if (byName['صورة نقطة'].answer !== 'B' ||
               byName['حفظ الأطوال'].answer !== '7 cm' ||
-              byName['تساوي الشعاعين'].answer !== 'متساويان' ||
-              byName['تركيب انسحابين متساويين'].answer !== '2u' ||
+              byName['التعرف على الهرم'].answer !== 'الهرم' ||
+              byName['حجم الهرم'].answer !== 'مساحة القاعدة × الارتفاع ÷ 3' ||
+              byName['حجم مخروط الدوران'].answer !== 'π × r² × h ÷ 3' ||
               byName['انسحاب في معلم'].answer !== '(4 ؛ 1)') {
-            throw new Error('Grade 3 segment 6 translation answer checks failed.');
+            throw new Error('Grade 3 segment 6 translation/pyramid/cone answer checks failed.');
           }
           for (const match of js.matchAll(/\$\(["']([^"']+)["']\)/g)) {
             if (!html.includes('id="' + match[1] + '"')) throw new Error('Missing DOM id: ' + match[1]);
           }
-          console.log('Grade 3 segment 6: 22 translation activities validated.');
+          console.log('Grade 3 segment 6: 22 translation and solid geometry activities validated.');
           NODE
       - name: Validate grade 3 segment 7 proportionality and statistics game page
         run: |
