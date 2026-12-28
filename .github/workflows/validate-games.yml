@@ -924,3 +924,21 @@ jobs:
           }
           console.log('Grade 3 segment 6: 22 activities and 6 pyramid/cone answer keys validated.');
           NODE
+
+      - name: Validate web game explanations and entry buttons
+        run: |
+          node - <<'NODE'
+          const fs = require('fs');
+          const paths = [];
+          for (let segment = 1; segment <= 7; segment++) paths.push('assets/js/segment' + segment + '-games.js');
+          for (const grade of [2, 3, 4]) {
+            for (let segment = 1; segment <= 7; segment++) paths.push('assets/js/grade' + grade + '-segment' + segment + '-games.js');
+          }
+          for (const path of paths) {
+            const source = fs.readFileSync(path, 'utf8');
+            for (const token of ['activity-card', 'activity-explanation', 'الدخول للعبة']) {
+              if (!source.includes(token)) throw new Error(path + ': missing web game card feature: ' + token);
+            }
+          }
+          console.log('All 28 web game pages expose an explanation and a dedicated دخول للعبة action.');
+          NODE
