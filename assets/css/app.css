@@ -113,3 +113,44 @@ footer{border-color:#6684b855}
  .level-card,.resource-card,.activity-card,.answer-option,.activity-enter{transition:transform .18s ease,filter .18s ease,border-color .18s ease}
  .activity-card:hover{transform:translateY(-3px)}
 }
+
+/* Print-friendly layout for Android and browser printing */
+@media print {
+  @page { size: auto; margin: 12mm; }
+  html, body {
+    background: #fff !important;
+    color: #111 !important;
+    min-height: 0 !important;
+  }
+  body, main, section, article, .game-panel, .game-prompt,
+  .activity-card, .data-visual-wrap, .algebra-visual-wrap,
+  .division-visual-wrap, .cuboid-visual-wrap {
+    background: #fff !important;
+    color: #111 !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
+  }
+  .topbar, footer, .activity-enter, .primary-link, .text-button {
+    display: none !important;
+  }
+  h1, h2, h3, p, label, .muted, .activity-explanation,
+  .activity-question, .game-prompt, .game-panel {
+    color: #111 !important;
+  }
+  .game-panel, .activity-card, .stats, .game-prompt {
+    border: 1px solid #777 !important;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  .answer-option {
+    background: #fff !important;
+    color: #111 !important;
+    border: 1px solid #555 !important;
+    box-shadow: none !important;
+  }
+  svg, canvas, img {
+    max-width: 100% !important;
+    break-inside: avoid;
+  }
+  a { color: #111 !important; text-decoration: none !important; }
+}
