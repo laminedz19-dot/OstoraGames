@@ -184,3 +184,5 @@ footer{border-color:#6684b855}
 
 .goal-scored:after{content:"⚽  GOAL!  ⭐";position:absolute;z-index:5;top:88px;left:50%;padding:10px 22px;border-radius:30px;background:linear-gradient(100deg,#ffcf70,#ff8b9d);color:#202b52;font-weight:900;font-size:clamp(18px,4vw,27px);letter-spacing:1px;box-shadow:0 12px 35px #0005;pointer-events:none;animation:goal-pop 1.25s ease-out forwards}
 @keyframes goal-pop{0%{opacity:0;transform:translate(-50%,18px) scale(.55) rotate(-8deg)}18%{opacity:1;transform:translate(-50%,0) scale(1.08) rotate(3deg)}72%{opacity:1;transform:translate(-50%,-12px) scale(1)}100%{opacity:0;transform:translate(-50%,-30px) scale(.92)}}
+
+.game-panel{position:relative}
