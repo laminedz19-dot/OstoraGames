@@ -60,7 +60,7 @@ class MainActivity : Activity() {
             max = 100
             progress = 0
             visibility = View.GONE
-            contentDescription = "تقدم تحميل الصفحة"
+            contentDescription = getString(R.string.page_loading_description)
         }
 
         webView = WebView(this).apply {
