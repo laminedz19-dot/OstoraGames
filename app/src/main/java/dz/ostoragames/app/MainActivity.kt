@@ -24,6 +24,7 @@ class MainActivity : Activity() {
     private lateinit var webView: WebView
     private lateinit var pageProgress: ProgressBar
     private lateinit var printButton: Button
+    private lateinit var backButton: Button
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -50,6 +51,17 @@ class MainActivity : Activity() {
             title,
             LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f)
         )
+
+        backButton = Button(this).apply {
+            text = getString(R.string.back)
+            isAllCaps = false
+            isEnabled = false
+            contentDescription = getString(R.string.back)
+            setOnClickListener {
+                if (::webView.isInitialized && webView.canGoBack()) webView.goBack()
+            }
+        }
+        toolbar.addView(backButton)
 
         val reloadButton = Button(this).apply {
             text = getString(R.string.reload)
@@ -97,6 +109,10 @@ class MainActivity : Activity() {
                 }
             }
             webViewClient = object : WebViewClient() {
+                override fun onPageFinished(view: WebView?, url: String?) {
+                    backButton.isEnabled = this@MainActivity.webView.canGoBack()
+                }
+
                 override fun shouldOverrideUrlLoading(
                     view: WebView,
                     request: WebResourceRequest
