@@ -114,7 +114,6 @@ class MainActivity : Activity() {
                     return true
                 }
             }
-            loadUrl("file:///android_asset/index.html")
         }
 
         root.addView(toolbar)
@@ -128,6 +127,15 @@ class MainActivity : Activity() {
             )
         )
         setContentView(root)
+        val restored = savedInstanceState?.let { webView.restoreState(it) }
+        if (restored == null) {
+            webView.loadUrl("file:///android_asset/index.html")
+        }
+    }
+
+    override fun onSaveInstanceState(outState: Bundle) {
+        webView.saveState(outState)
+        super.onSaveInstanceState(outState)
     }
 
     private fun printCurrentPage() {
