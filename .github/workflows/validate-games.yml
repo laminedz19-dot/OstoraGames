@@ -43,6 +43,7 @@ jobs:
           node --check assets/js/grade4-segment3-games.js
           node --check assets/js/grade4-segment4-games.js
           node --check assets/js/grade4-segment5-games.js
+          node --check assets/js/grade4-segment6-games.js
       - name: Validate curriculum catalog
         run: |
           node - <<'NODE'
@@ -705,6 +706,39 @@ jobs:
             if (!html.includes('id="' + match[1] + '"')) throw new Error('Missing DOM id: ' + match[1]);
           }
           console.log('Grade 4 segment 5: 22 systems and functions activities validated.');
+          NODE
+      - name: Validate grade 4 segment 6 statistics game page
+        run: |
+          test -f games/grade4-segment-6.html
+          node - <<'NODE'
+          const fs = require('fs');
+          const js = fs.readFileSync('assets/js/grade4-segment6-games.js', 'utf8');
+          const html = fs.readFileSync('games/grade4-segment-6.html', 'utf8');
+          for (const id of ['game-list','play-area','game-number','active-title','back-list','score','best-score','round','game-instruction','prompt','answer-area','feedback','hint','next']) {
+            if (!html.includes('id="' + id + '"')) throw new Error('Grade 4 segment 6 page missing DOM id: ' + id);
+          }
+          const match = js.match(/const G=(\[[\s\S]*?\]),\$=/);
+          if (!match) throw new Error('Grade 4 segment 6 bank could not be parsed.');
+          const games = JSON.parse(match[1]);
+          if (games.length !== 22) throw new Error('Grade 4 segment 6 must contain 22 activities.');
+          games.forEach((game, index) => {
+            if (!game.name || !game.prompt || !game.hint || !Array.isArray(game.choices) ||
+                game.choices.length < 3 || !game.choices.includes(game.answer)) {
+              throw new Error('Grade 4 segment 6 activity ' + (index + 1) + ' has invalid answer data.');
+            }
+          });
+          const byName = Object.fromEntries(games.map(game => [game.name, game]));
+          if (byName['التواتر'].answer !== '0,25' ||
+              byName['المتوسط الحسابي البسيط'].answer !== '6' ||
+              byName['وسيط عدد زوجي من القيم'].answer !== '5' ||
+              byName['المدى'].answer !== '11' ||
+              byName['المتوسط المرجح'].answer !== '13') {
+            throw new Error('Grade 4 segment 6 statistics answer checks failed.');
+          }
+          for (const match of js.matchAll(/\$\(["']([^"']+)["']\)/g)) {
+            if (!html.includes('id="' + match[1] + '"')) throw new Error('Missing DOM id: ' + match[1]);
+          }
+          console.log('Grade 4 segment 6: 22 statistics activities validated.');
           NODE
       - name: Validate structured activity banks
         run: |
