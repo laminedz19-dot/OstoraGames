@@ -964,3 +964,40 @@ jobs:
           }
           console.log('All 28 web game pages expose an explanation and a dedicated دخول للعبة action.');
           NODE
+
+      - name: Validate answer-choice integrity across all 616 activities
+        run: |
+          node - <<'NODE'
+          const fs = require('fs');
+          const paths = [];
+          for (let grade = 1; grade <= 4; grade++) {
+            for (let segment = 1; segment <= 7; segment++) {
+              paths.push(grade === 1
+                ? 'assets/js/segment' + segment + '-games.js'
+                : 'assets/js/grade' + grade + '-segment' + segment + '-games.js');
+            }
+          }
+          let total = 0;
+          for (const path of paths) {
+            const source = fs.readFileSync(path, 'utf8');
+            const match = source.match(/const G=(\[[\s\S]*?\]),\s*\$=/);
+            if (!match) throw new Error(path + ': activity bank could not be parsed.');
+            const games = JSON.parse(match[1]);
+            if (games.length !== 22) throw new Error(path + ': expected 22 activities.');
+            games.forEach((game, index) => {
+              if (!Array.isArray(game.choices) || game.choices.length < 2) {
+                throw new Error(path + ', activity ' + (index + 1) + ': missing answer choices.');
+              }
+              const choices = game.choices.map(String);
+              if (!choices.includes(String(game.answer))) {
+                throw new Error(path + ', activity ' + (index + 1) + ': correct answer is absent from choices.');
+              }
+              if (new Set(choices).size !== choices.length) {
+                throw new Error(path + ', activity ' + (index + 1) + ': duplicate answer choices.');
+              }
+            });
+            total += games.length;
+          }
+          if (total !== 616) throw new Error('Expected 616 activities, found ' + total + '.');
+          console.log('All 616 activities have answer choices containing the correct answer and no duplicates.');
+          NODE
