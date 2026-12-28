@@ -288,7 +288,7 @@ jobs:
           if (byName['عدد أوجه موشور ثلاثي'].answer !== '5 أوجه' ||
               byName['عدد أحرف موشور ثلاثي'].answer !== '9 أحرف' ||
               byName['حجم الموشور القائم'].answer !== 'مساحة القاعدة × الارتفاع' ||
-              byName['حجم أسطوانة'].answer !== 'π × r² × h' ||
+              byName['حجم الأسطوانة'].answer !== 'π × r² × h' ||
               byName['تحويل اللتر إلى المليلتر'].answer !== '2500 mL') {
             throw new Error('Grade 2 segment 7 solid geometry answer checks failed.');
           }
