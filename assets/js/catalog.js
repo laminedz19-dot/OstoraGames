@@ -41,7 +41,7 @@ window.OSTORA_CATALOG_BY_LEVEL = {
 window.OSTORA_CATALOG = window.OSTORA_CATALOG_BY_LEVEL[1];
 window.OSTORA_LEVELS = [
  {id:1,title:"السنة الأولى متوسط",status:"متاح"},
- {id:2,title:"السنة الثانية متوسط",status:"قيد الإعداد",sourceYear:"2025-2026"},
- {id:3,title:"السنة الثالثة متوسط",status:"قيد الإعداد",sourceYear:"2025-2026"},
+ {id:2,title:"السنة الثانية متوسط",status:"متاح",sourceYear:"2025-2026"},
+ {id:3,title:"السنة الثالثة متوسط",status:"متاح جزئيا",sourceYear:"2025-2026"},
  {id:4,title:"السنة الرابعة متوسط",status:"قيد الإعداد",sourceYear:"2025-2026"}
 ];
