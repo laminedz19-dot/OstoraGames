@@ -61,7 +61,7 @@
    const button=document.createElement("button");button.type="button";button.className="level-card";
    const num=document.createElement("span");num.className="num";num.textContent=level.id;
    const h=document.createElement("h3");h.textContent=level.title;
-   const p=document.createElement("p");p.textContent=level.status==="متاح"?"7 مقاطع تعليمية":"فهرس المقاطع متاح · الألعاب قيد الإعداد";
+   const p=document.createElement("p");p.textContent=level.id===1||level.id===2?"7 مقاطع تعليمية":level.id===3?"مقطع واحد متاح · البقية قيد الإعداد":"فهرس المقاطع متاح · الألعاب قيد الإعداد";
    button.append(num,h,p);button.addEventListener("click",()=>showLevel(level.id));levels.append(button);
  });
  document.getElementById("back-levels").addEventListener("click",showLevels);
