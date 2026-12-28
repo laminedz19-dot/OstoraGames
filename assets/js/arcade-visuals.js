@@ -53,6 +53,38 @@ if(feedback&&gamePanel){
  };
  new MutationObserver(celebrate).observe(feedback,{childList:true,characterData:true,subtree:true});
 }
+
+/* Persistent arcade progression: XP, answer streaks, and local trophies. */
+if(panel&&feedback&&!panel.querySelector(".arcade-progress")){
+ const style=document.createElement("style");
+ style.textContent=`
+ .arcade-progress{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:14px 0;padding:12px;border:1px solid #8dbaff55;border-radius:14px;background:linear-gradient(110deg,#15294a,#174354);text-align:center}
+ .arcade-progress-item{display:grid;gap:2px;min-width:0}.arcade-progress-item strong{color:#ffcf70;font-size:clamp(17px,4vw,23px);font-variant-numeric:tabular-nums}.arcade-progress-item span{color:#d4e1f2;font-size:11px}
+ .arcade-progress-track{grid-column:1/-1;height:7px;overflow:hidden;border-radius:99px;background:#ffffff20}.arcade-progress-fill{height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#65e6c2,#ffcf70);transition:width .25s ease}
+ .arcade-trophy-toast{position:relative;display:none;margin:8px 0;padding:10px 14px;border:1px solid #ffcf70;border-radius:12px;background:#574522;color:#fff1c4;font-weight:700;text-align:center;animation:arcade-pop .35s ease-out}
+ .arcade-trophy-toast.show{display:block}@keyframes arcade-pop{0%{transform:scale(.85);opacity:0}100%{transform:scale(1);opacity:1}}
+ @media(max-width:420px){.arcade-progress{gap:5px;padding:9px}.arcade-progress-item span{font-size:10px}}
+ `;
+ document.head.append(style);
+ const hud=document.createElement("section");hud.className="arcade-progress";hud.setAttribute("aria-label","تقدم اللاعب والإنجازات");
+ hud.innerHTML='<div class="arcade-progress-item"><strong data-xp>0</strong><span>نقاط الخبرة ⭐</span></div><div class="arcade-progress-item"><strong data-streak>0</strong><span>سلسلة الإجابات 🔥</span></div><div class="arcade-progress-item"><strong data-trophies>0</strong><span>الأوسمة 🏆</span></div><div class="arcade-progress-track" role="progressbar" aria-label="التقدم نحو الوسام التالي" aria-valuemin="0" aria-valuemax="10" aria-valuenow="0"><div class="arcade-progress-fill" data-progress></div></div>';
+ const toast=document.createElement("p");toast.className="arcade-trophy-toast";toast.setAttribute("role","status");toast.setAttribute("aria-live","polite");
+ const toolbar=panel.querySelector(".game-toolbar");if(toolbar){toolbar.insertAdjacentElement("afterend",hud);hud.insertAdjacentElement("afterend",toast)}else{panel.prepend(hud);hud.insertAdjacentElement("afterend",toast)}
+ const xpNode=hud.querySelector("[data-xp]"),streakNode=hud.querySelector("[data-streak]"),trophyNode=hud.querySelector("[data-trophies]"),fill=hud.querySelector("[data-progress]"),track=hud.querySelector('[role="progressbar"]');
+ const key="ostoragames-arcade-profile-v1";let profile={xp:0,bestStreak:0,trophies:[]};
+ try{const saved=JSON.parse(localStorage.getItem(key)||"null");if(saved&&typeof saved==="object"){profile.xp=Math.max(0,Number(saved.xp)||0);profile.bestStreak=Math.max(0,Number(saved.bestStreak)||0);profile.trophies=Array.isArray(saved.trophies)?saved.trophies.filter(x=>[3,5,10].includes(x)):[]}}catch(e){}
+ let streak=0,lastMessage="";
+ const save=()=>{try{localStorage.setItem(key,JSON.stringify(profile))}catch(e){}};
+ const render=()=>{xpNode.textContent=profile.xp;streakNode.textContent=streak;trophyNode.textContent=profile.trophies.length;const progress=streak%3;fill.style.width=(streak>=10?100:progress/3*100)+"%";track.setAttribute("aria-valuenow",String(streak>=10?10:progress));};
+ const unlock=(target)=>{if(profile.trophies.includes(target))return;profile.trophies.push(target);profile.trophies.sort((a,b)=>a-b);toast.textContent="🏆 وسام جديد! "+(target===3?"ثلاث إجابات متتالية":target===5?"خمس إجابات متتالية":"عشر إجابات متتالية");toast.classList.remove("show");void toast.offsetWidth;toast.classList.add("show");save();};
+ const observe=()=>{const message=(feedback.textContent||"").trim();if(!message||message===lastMessage)return;lastMessage=message;
+  if(/إجابة صحيحة|أحسنت!/.test(message)&&!/غير صحيحة/.test(message)){streak++;profile.xp+=5+Math.min(streak,5);profile.bestStreak=Math.max(profile.bestStreak,streak);if([3,5,10].includes(streak))unlock(streak);save();render()}
+  else if(/^(?:الإجابة الصحيحة|ليست صحيحة|إجابة خاطئة)/.test(message)){streak=0;render()}
+ };
+ new MutationObserver(observe).observe(feedback,{childList:true,characterData:true,subtree:true});
+ render();
+}
+
 const list=document.getElementById("game-list");
 if(list){
  const decorate=()=>list.querySelectorAll(".activity-card").forEach((card,i)=>decorateCard(card,i));
