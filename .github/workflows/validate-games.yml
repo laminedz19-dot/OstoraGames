@@ -762,11 +762,8 @@ jobs:
             }
           });
           const byName = Object.fromEntries(games.map(game => [game.name, game]));
-          if (byName['زاوية محيطية'].answer !== 'على محيط الدائرة' ||
-              byName['زاوية محيطية'].answer !== 'على محيط الدائرة' ||
-              byName['زاوية محيطية'].answer !== 'على محيط الدائرة' ||
-              byName['زاوية محيطية'].answer !== 'على محيط الدائرة' ||
-              byName['زاوية محيطية'].answer !== 'على محيط الدائرة' ||
+          if (byName['الزاوية المحيطية'].answer !== 'على محيط الدائرة' ||
+              byName['زاوية ربع دورة'].answer !== '90°' ||
               byName['حجم الكرة'].answer !== '(4/3)πr³' ||
               byName['مساحة سطح الكرة'].answer !== '4πr²' ||
               byName['تأثير مضاعفة نصف القطر على الحجم'].answer !== '8') {
