@@ -887,3 +887,36 @@ jobs:
           }
           console.log('Answer locking validated in all 7 grade 1 game engines.');
           NODE
+
+      - name: Validate grade 3 pyramid and cone activities
+        run: |
+          node - <<'NODE'
+          const fs = require('fs');
+          const source = fs.readFileSync('assets/js/grade3-segment6-games.js', 'utf8');
+          const match = source.match(/const G=(\[[\s\S]*?\]),\$=/);
+          if (!match) throw new Error('Grade 3 segment 6 activity bank could not be parsed.');
+          const games = JSON.parse(match[1]);
+          if (games.length !== 22) throw new Error('Grade 3 segment 6 must retain 22 activities.');
+          const byName = Object.fromEntries(games.map(game => [game.name, game]));
+          const expected = {
+            'التعرف على الهرم': 'الهرم',
+            'أوجه الهرم': 'مثلثات',
+            'مخروط الدوران': 'قاعدة دائرية ورأس واحد',
+            'توليد مخروط الدوران': 'بدوران مثلث قائم حول أحد ضلعيه القائمين',
+            'حجم الهرم': 'مساحة القاعدة × الارتفاع ÷ 3',
+            'حجم مخروط الدوران': 'π × r² × h ÷ 3'
+          };
+          for (const [name, answer] of Object.entries(expected)) {
+            if (!byName[name] || byName[name].answer !== answer ||
+                !byName[name].choices.includes(answer) || !byName[name].hint) {
+              throw new Error('Grade 3 pyramid/cone activity failed: ' + name);
+            }
+          }
+          const catalog = fs.readFileSync('assets/js/catalog.js', 'utf8');
+          const page = fs.readFileSync('games/grade3-segment-6.html', 'utf8');
+          if (!catalog.includes('الانسحاب والهرم ومخروط الدوران') ||
+              !page.includes('الانسحاب والهرم ومخروط الدوران')) {
+            throw new Error('Grade 3 segment 6 catalog/page title must include pyramid and cone.');
+          }
+          console.log('Grade 3 segment 6: 22 activities and 6 pyramid/cone answer keys validated.');
+          NODE
