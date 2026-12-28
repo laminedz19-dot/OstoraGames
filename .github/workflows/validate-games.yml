@@ -900,6 +900,7 @@ jobs:
           if (games.length !== 22) throw new Error('Grade 3 segment 6 must retain 22 activities.');
           const byName = Object.fromEntries(games.map(game => [game.name, game]));
           const expected = {
+            'شعاع الانسحاب': 'الشعاع من A إلى A′ يساوي u',
             'التعرف على الهرم': 'الهرم',
             'أوجه الهرم': 'مثلثات',
             'مخروط الدوران': 'قاعدة دائرية ورأس واحد',
