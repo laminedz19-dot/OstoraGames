@@ -669,7 +669,8 @@ jobs:
               byName['فرق شعاعين'].answer !== 'CB' ||
               byName['إحداثيا شعاع'].answer !== '(4 ؛ 5)' ||
               byName['حساب طول شعاع'].answer !== '5' ||
-              byName['منتصف في معلم'].answer !== '(−1 ؛ 4)') {
+              byName['منتصف في معلم'].answer !== '(−1 ؛ 4)' ||
+              byName['شعاع مرتبط بانسحاب'].answer !== 'الشعاع من A إلى A′ يساوي u') {
             throw new Error('Grade 4 segment 4 vector/coordinate answer checks failed.');
           }
           for (const match of js.matchAll(/\$\(["']([^"']+)["']\)/g)) {
