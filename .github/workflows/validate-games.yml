@@ -933,7 +933,7 @@ jobs:
             for (let segment = 1; segment <= 7; segment++) {
               const path = 'assets/js/grade' + grade + '-segment' + segment + '-games.js';
               const source = fs.readFileSync(path, 'utf8');
-              const match = source.match(/const G=(\\[[\\s\\S]*?\\]),\\$=/);
+              const match = source.match(/const G=(\[[\s\S]*?\]),\$=/);
               if (!match) throw new Error(path + ': activity bank could not be parsed.');
               const games = JSON.parse(match[1]);
               if (games.length !== 22) throw new Error(path + ': expected 22 activities.');
