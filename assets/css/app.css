@@ -41,3 +41,7 @@
 
 /* Capacity comparison bars in solid and volume activities */
 .capacity-bars{display:flex;align-items:end;justify-content:center;gap:38px;min-height:125px;padding:10px}.capacity-bars>div{display:flex;flex-direction:column;align-items:center;gap:7px;color:var(--text);font-weight:700}.capacity-bars i{display:block;width:48px;border-radius:8px 8px 2px 2px;background:#69e0bd;border:2px solid #86b9ff}
+
+
+/* Keep answered options visibly inactive without hiding correctness feedback */
+.answer-option:disabled{cursor:default;opacity:.82}
