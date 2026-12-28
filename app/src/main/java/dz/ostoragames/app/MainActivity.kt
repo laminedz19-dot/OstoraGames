@@ -23,6 +23,7 @@ import android.widget.Toast
 class MainActivity : Activity() {
     private lateinit var webView: WebView
     private lateinit var pageProgress: ProgressBar
+    private lateinit var printButton: Button
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -60,9 +61,10 @@ class MainActivity : Activity() {
         }
         toolbar.addView(reloadButton)
 
-        val printButton = Button(this).apply {
+        printButton = Button(this).apply {
             text = getString(R.string.print)
             isAllCaps = false
+            isEnabled = false
             setOnClickListener { printCurrentPage() }
         }
         toolbar.addView(printButton)
@@ -91,6 +93,7 @@ class MainActivity : Activity() {
                 override fun onProgressChanged(view: WebView?, newProgress: Int) {
                     pageProgress.progress = newProgress
                     pageProgress.visibility = if (newProgress in 1..99) View.VISIBLE else View.GONE
+                    printButton.isEnabled = newProgress >= 100
                 }
             }
             webViewClient = object : WebViewClient() {
