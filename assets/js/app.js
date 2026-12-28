@@ -34,6 +34,10 @@
      const launch=document.createElement("a");launch.className="primary-link";
      launch.href="games/segment-"+item.id+".html";
      launch.textContent="ابدأ الأنشطة الـ22 ←";resourceGrid.append(launch);
+   } else if(selectedLevel===2 && item.id===1){
+     const launch=document.createElement("a");launch.className="primary-link";
+     launch.href="games/grade2-segment-1.html";
+     launch.textContent="ابدأ الأنشطة الـ22 ←";resourceGrid.append(launch);
    } else {
      const note=document.createElement("p");note.className="muted";
      note.textContent="خريطة الموارد حسب التدرج السنوي 2025-2026؛ يجري إعداد الألعاب والتحقق من مطابقتها قبل إتاحتها.";
