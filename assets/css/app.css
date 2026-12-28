@@ -154,3 +154,29 @@ footer{border-color:#6684b855}
   }
   a { color: #111 !important; text-decoration: none !important; }
 }
+
+
+/* Arcade illustrations: original inline vector mascots, football and game controllers */
+.arcade-heroes{position:absolute;inset:0;pointer-events:none}
+.arcade-hero{position:absolute;display:grid;place-items:center;width:100px;height:100px;border-radius:28px;background:linear-gradient(145deg,#ffffff20,#ffffff08);border:1px solid #ffffff35;box-shadow:0 14px 32px #0003;animation:arcade-float 3.8s ease-in-out infinite}
+.arcade-hero .arcade-svg{width:84px;height:76px}
+.arcade-hero-0{top:0;left:12%;transform:rotate(-9deg)}
+.arcade-hero-1{bottom:8%;right:8%;animation-delay:-1.2s;transform:rotate(10deg)}
+.arcade-hero-2{top:5%;right:9%;animation-delay:-2.1s;transform:rotate(8deg)}
+.arcade-svg{display:block;width:58px;height:50px;overflow:visible}
+.arcade-banner{position:relative;display:flex;align-items:center;gap:10px;min-height:94px;margin:0 0 20px;padding:12px 16px;overflow:hidden;border:1px solid #ffcf7066;border-radius:16px;background:linear-gradient(110deg,#392d70,#244b75 55%,#14605e)}
+.arcade-banner>div:first-child{display:grid;gap:2px;position:relative;z-index:1}
+.arcade-banner strong{font-size:17px;color:#ffdc8b}
+.arcade-banner span{font-size:12px;color:#fff}
+.arcade-banner-mascot{margin-right:auto;animation:arcade-bounce 2.4s ease-in-out infinite}
+.arcade-banner-mascot .arcade-svg{width:78px;height:68px}
+.arcade-banner-ball,.arcade-banner-pad{opacity:.88}
+.arcade-banner-ball .arcade-svg,.arcade-banner-pad .arcade-svg{width:55px;height:48px}
+.activity-card{position:relative;overflow:hidden}
+.activity-sticker{position:absolute;top:10px;left:10px;display:grid;place-items:center;width:52px;height:48px;border-radius:14px;background:#ffffff12;border:1px solid #ffffff20;transform:rotate(-5deg)}
+.activity-sticker .arcade-svg{width:45px;height:40px}
+.activity-card>.num{margin-left:58px}
+@keyframes arcade-float{0%,100%{translate:0 0}50%{translate:0 -10px}}
+@keyframes arcade-bounce{0%,100%{transform:translateY(0) rotate(-5deg)}50%{transform:translateY(-7px) rotate(5deg)}}
+@media(max-width:520px){.arcade-hero{width:76px;height:76px;border-radius:22px}.arcade-hero .arcade-svg{width:66px;height:60px}.arcade-banner{min-height:82px;padding:10px}.arcade-banner-mascot .arcade-svg{width:58px;height:54px}.arcade-banner-ball .arcade-svg,.arcade-banner-pad .arcade-svg{width:40px;height:38px}.activity-sticker{width:44px;height:42px}.activity-sticker .arcade-svg{width:38px;height:34px}}
+@media(prefers-reduced-motion:reduce){.arcade-hero,.arcade-banner-mascot{animation:none}}
