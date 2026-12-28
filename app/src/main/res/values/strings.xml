@@ -1,6 +1,7 @@
 <resources>
     <string name="app_name">OstoraGames</string>
     <string name="print">طباعة النشاط</string>
+    <string name="reload">إعادة تحميل</string>
     <string name="print_unavailable">الطباعة غير متاحة على هذا الجهاز</string>
     <string name="page_loading_description">تقدم تحميل الصفحة</string>
 </resources>
