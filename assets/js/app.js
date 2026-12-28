@@ -38,25 +38,13 @@
      const launch=document.createElement("a");launch.className="primary-link";
      launch.href="games/grade2-segment-"+item.id+".html";
      launch.textContent="ابدأ الأنشطة الـ22 ←";resourceGrid.append(launch);
-   } else if(selectedLevel===3 && item.id===1){
-     const launch=document.createElement("a");launch.className="primary-link";
-     launch.href="games/grade3-segment-1.html";
-     launch.textContent="ابدأ الأنشطة الـ22 ←";resourceGrid.append(launch);
    } else if(selectedLevel===3 && item.id>=1 && item.id<=7){
      const launch=document.createElement("a");launch.className="primary-link";
-     launch.href="games/grade3-segment-2.html";
+     launch.href="games/grade3-segment-"+item.id+".html";
      launch.textContent="ابدأ الأنشطة الـ22 ←";resourceGrid.append(launch);
-   } else if(selectedLevel===4 && item.id===1){
+   } else if(selectedLevel===4 && item.id>=1 && item.id<=7){
      const launch=document.createElement("a");launch.className="primary-link";
-     launch.href="games/grade4-segment-1.html";
-     launch.textContent="ابدأ الأنشطة الـ22 ←";resourceGrid.append(launch);
-   } else if(selectedLevel===4 && item.id===2){
-     const launch=document.createElement("a");launch.className="primary-link";
-     launch.href="games/grade4-segment-2.html";
-     launch.textContent="ابدأ الأنشطة الـ22 ←";resourceGrid.append(launch);
-   } else if(selectedLevel===4 && item.id===3){
-     const launch=document.createElement("a");launch.className="primary-link";
-     launch.href="games/grade4-segment-3.html";
+     launch.href="games/grade4-segment-"+item.id+".html";
      launch.textContent="ابدأ الأنشطة الـ22 ←";resourceGrid.append(launch);
    } else {
      const note=document.createElement("p");note.className="muted";
