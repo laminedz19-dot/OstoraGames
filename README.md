@@ -26,7 +26,7 @@
 - `docs/curriculum-sources.md`: مصادر خرائط المقاطع وحدود اعتمادها.
 - `assets/js/app.js`: التنقل وعرض الموارد.
 - `games/segment-1.html` إلى `games/segment-7.html`: صفحات السنة الأولى.
-- `games/grade4-segment-1.html` و`games/grade4-segment-2.html` و`games/grade4-segment-3.html`: ألعاب المقاطع الأربعة الأولى للسنة الرابعة.
+- `games/grade4-segment-1.html` و`games/grade4-segment-2.html` و`games/grade4-segment-3.html`: ألعاب المقاطع الخمسة الأولى للسنة الرابعة.
 - `games/grade3-segment-1.html` و`games/grade3-segment-2.html` و`games/grade3-segment-3.html` و`games/grade3-segment-4.html` و`games/grade3-segment-5.html` و`games/grade3-segment-6.html` و`games/grade3-segment-7.html`: ألعاب المقاطع السبعة للسنة الثالثة.
 - `games/grade2-segment-1.html` و`grade2-segment-2.html` و`grade2-segment-3.html` و`grade2-segment-4.html` و`grade2-segment-5.html` و`grade2-segment-6.html` و`grade2-segment-7.html`: ألعاب المقاطع السبعة للسنة الثانية.
 - `assets/js/segment1-games.js` إلى `segment7-games.js`: بنوك الأنشطة ومنطق اللعب.
