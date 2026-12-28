@@ -50,6 +50,16 @@ class MainActivity : Activity() {
             LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f)
         )
 
+        val reloadButton = Button(this).apply {
+            text = getString(R.string.reload)
+            isAllCaps = false
+            contentDescription = getString(R.string.reload)
+            setOnClickListener {
+                if (::webView.isInitialized) webView.reload()
+            }
+        }
+        toolbar.addView(reloadButton)
+
         val printButton = Button(this).apply {
             text = getString(R.string.print)
             isAllCaps = false
@@ -123,9 +133,10 @@ class MainActivity : Activity() {
             Toast.makeText(this, getString(R.string.print_unavailable), Toast.LENGTH_SHORT).show()
             return
         }
-        val adapter = webView.createPrintDocumentAdapter("OstoraGames")
+        val documentTitle = webView.title?.takeIf { it.isNotBlank() } ?: "OstoraGames"
+        val adapter = webView.createPrintDocumentAdapter(documentTitle)
         printManager.print(
-            "OstoraGames",
+            documentTitle,
             adapter,
             PrintAttributes.Builder().build()
         )
