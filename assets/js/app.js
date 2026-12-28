@@ -67,7 +67,7 @@
      const card=document.createElement("article");card.className="resource-card";
      const num=document.createElement("span");num.className="num";num.textContent=String(index+1).padStart(2,"0");
      const wrap=document.createElement("span");const h=document.createElement("h3");h.textContent=topic;
-     const p=document.createElement("p");p.textContent=(selectedLevel===1||selectedLevel===2||(selectedLevel===3&&item.id>=1&&item.id<=7)||(selectedLevel===4&&item.id>=1&&item.id<=6))?"تدريبات وألعاب تفاعلية مرتبطة بموارد هذا المقطع.":"مورد تعليمي ضمن المقطع؛ لم تُنشر له لعبة بعد.";
+     const p=document.createElement("p");p.textContent=(selectedLevel===1||selectedLevel===2||(selectedLevel===3&&item.id>=1&&item.id<=7)||(selectedLevel===4&&item.id>=1&&item.id<=7))?"تدريبات وألعاب تفاعلية مرتبطة بموارد هذا المقطع.":"مورد تعليمي ضمن المقطع؛ لم تُنشر له لعبة بعد.";
      wrap.append(h,p);card.append(num,wrap);resourceGrid.append(card);
    });
    const back=document.createElement("button");back.className="text-button";back.type="button";back.textContent="← العودة إلى المقاطع";back.addEventListener("click",()=>showLevel(selectedLevel));resourceGrid.append(back);
@@ -77,7 +77,7 @@
    const button=document.createElement("button");button.type="button";button.className="level-card";
    const num=document.createElement("span");num.className="num";num.textContent=level.id;
    const h=document.createElement("h3");h.textContent=level.title;
-   const p=document.createElement("p");p.textContent=level.id===1||level.id===2?"7 مقاطع تعليمية":level.id===3?"7 مقاطع تعليمية":level.id===4?"6 مقاطع متاحة · المقطع الأخير قيد الإعداد":"فهرس المقاطع متاح · الألعاب قيد الإعداد";
+   const p=document.createElement("p");p.textContent=level.id===1||level.id===2?"7 مقاطع تعليمية":level.id===3?"7 مقاطع تعليمية":level.id===4?"7 مقاطع تعليمية":"فهرس المقاطع متاح · الألعاب قيد الإعداد";
    button.append(num,h,p);button.addEventListener("click",()=>showLevel(level.id));levels.append(button);
  });
  document.getElementById("back-levels").addEventListener("click",showLevels);
