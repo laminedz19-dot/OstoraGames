@@ -854,3 +854,22 @@ jobs:
           }
           console.log('Triangle geometry and segment 4 activity/title alignment checked.');
           NODE
+
+      - name: Validate answer locking and mixed-round guidance for grades 2 to 4
+        run: |
+          node - <<'NODE'
+          const fs = require('fs');
+          for (const grade of [2, 3, 4]) {
+            for (let segment = 1; segment <= 7; segment++) {
+              const path = 'assets/js/grade' + grade + '-segment' + segment + '-games.js';
+              const source = fs.readFileSync(path, 'utf8');
+              if (!source.includes('if(locked)return;locked=true;document.querySelectorAll("#answer-area button").forEach(option=>{option.disabled=true;});')) {
+                throw new Error(path + ': answer choices must be disabled immediately after the first response.');
+              }
+              if (!source.includes('جولة متنوعة تبدأ من النشاط المختار')) {
+                throw new Error(path + ': explain that the selected activity starts a mixed 10-question round.');
+              }
+            }
+          }
+          console.log('Answer locking and mixed-round guidance validated in all 21 grade 2–4 game engines.');
+          NODE
