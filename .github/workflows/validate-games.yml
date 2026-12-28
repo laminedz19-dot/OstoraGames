@@ -169,8 +169,9 @@ jobs:
           if (byName['مجموع زوايا المثلث'].answer !== '70°' ||
               byName['مثلث قائم'].answer !== '53°' ||
               byName['المتباينة المثلثية'].answer !== '3 cm و4 cm و5 cm' ||
-              byName['نصف قطر الدائرة'].answer !== '6 cm') {
-            throw new Error('Grade 2 segment 3 core geometry answers failed pedagogical checks.');
+              byName['نصف قطر الدائرة'].answer !== '6 cm' ||
+              byName['الزاويتان المتقابلتان بالرأس'].hint !== 'الزاويتان المتقابلتان بالرأس متقايسـتان، أي لهما القياس نفسه.') {
+            throw new Error('Grade 2 segment 3 core geometry answers or explanations failed pedagogical checks.');
           }
           for (const match of js.matchAll(/\$\(["']([^"']+)["']\)/g)) {
             if (!html.includes('id="' + match[1] + '"')) throw new Error('Missing DOM id: ' + match[1]);
