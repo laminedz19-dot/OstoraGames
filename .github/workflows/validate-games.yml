@@ -27,6 +27,7 @@ jobs:
           node --check assets/js/grade2-segment1-games.js
           node --check assets/js/grade2-segment2-games.js
           node --check assets/js/grade2-segment3-games.js
+          node --check assets/js/grade2-segment4-games.js
       - name: Validate curriculum catalog
         run: |
           node - <<'NODE'
@@ -158,6 +159,39 @@ jobs:
             if (!html.includes('id="' + match[1] + '"')) throw new Error('Missing DOM id: ' + match[1]);
           }
           console.log('Grade 2 segment 3: 22 activities and geometry answer keys validated.');
+          NODE
+      - name: Validate grade 2 segment 4 rational numbers and algebra game page
+        run: |
+          test -f games/grade2-segment-4.html
+          node - <<'NODE'
+          const fs = require('fs');
+          const js = fs.readFileSync('assets/js/grade2-segment4-games.js', 'utf8');
+          const html = fs.readFileSync('games/grade2-segment-4.html', 'utf8');
+          for (const id of ['game-list','play-area','game-number','active-title','back-list','score','best-score','round','game-instruction','prompt','answer-area','feedback','hint','next']) {
+            if (!html.includes('id="' + id + '"')) throw new Error('Grade 2 segment 4 page missing DOM id: ' + id);
+          }
+          const match = js.match(/const G=(\[[\s\S]*?\]),\$=/);
+          if (!match) throw new Error('Grade 2 segment 4 bank could not be parsed.');
+          const games = JSON.parse(match[1]);
+          if (games.length !== 22) throw new Error('Grade 2 segment 4 must contain 22 activities.');
+          games.forEach((game, index) => {
+            if (!game.name || !game.prompt || !game.hint || !Array.isArray(game.choices) ||
+                game.choices.length < 3 || !game.choices.includes(game.answer)) {
+              throw new Error('Grade 2 segment 4 activity ' + (index + 1) + ' has invalid answer data.');
+            }
+          });
+          const byName = Object.fromEntries(games.map(game => [game.name, game]));
+          if (byName['جمع عددين لهما نفس الإشارة'].answer !== '−9' ||
+              byName['جمع عددين مختلفي الإشارة'].answer !== '−3' ||
+              byName['طرح عدد سالب'].answer !== '+4' ||
+              byName['حساب قيمة عبارة حرفية'].answer !== '14' ||
+              byName['نشر حاصل ضرب'].answer !== '3x + 12') {
+            throw new Error('Grade 2 segment 4 rational-number/algebra checks failed.');
+          }
+          for (const match of js.matchAll(/\$\(["']([^"']+)["']\)/g)) {
+            if (!html.includes('id="' + match[1] + '"')) throw new Error('Missing DOM id: ' + match[1]);
+          }
+          console.log('Grade 2 segment 4: 22 activities and arithmetic/algebra answer keys validated.');
           NODE
       - name: Validate structured activity banks
         run: |
