@@ -873,3 +873,17 @@ jobs:
           }
           console.log('Answer locking and mixed-round guidance validated in all 21 grade 2–4 game engines.');
           NODE
+
+      - name: Validate answer locking in grade 1 games
+        run: |
+          node - <<'NODE'
+          const fs = require('fs');
+          for (let segment = 1; segment <= 7; segment++) {
+            const path = 'assets/js/segment' + segment + '-games.js';
+            const source = fs.readFileSync(path, 'utf8');
+            if (!source.includes('if(locked)return;locked=true;document.querySelectorAll("#answer-area button").forEach(option=>{option.disabled=true;});')) {
+              throw new Error(path + ': answer choices must be disabled immediately after the first response.');
+            }
+          }
+          console.log('Answer locking validated in all 7 grade 1 game engines.');
+          NODE
