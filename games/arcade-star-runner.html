@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101c3b">
+<title>مغامرة جمع النجوم | OstoraGames</title>
+<style>
+:root{font-family:Tahoma,Arial,sans-serif;color:#f5f7ff;background:#10152f}*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 50% 0,#283c75,#10152f 65%);min-height:100vh}.wrap{width:min(760px,94%);margin:auto;padding:18px 0 36px}.top{display:flex;justify-content:space-between;align-items:center;gap:10px}.top a{color:#8df4d2;text-decoration:none;font-weight:bold}.hero{text-align:center;padding:20px 0 10px}.hero h1{font-size:clamp(25px,6vw,40px);margin:6px}.hero p{color:#c4cce5;margin:4px}.hud{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0}.stat{background:#202b50;border:1px solid #526493;border-radius:13px;padding:9px;text-align:center}.stat b{display:block;color:#ffda77;font-size:22px}.stat span{font-size:12px;color:#cbd4ef}.board{display:grid;grid-template-columns:repeat(8,1fr);gap:5px;background:#192344;padding:8px;border:2px solid #657bb5;border-radius:17px;box-shadow:0 14px 36px #0006;touch-action:manipulation}.tile{aspect-ratio:1;border-radius:8px;display:grid;place-items:center;background:#293b65;font-size:clamp(17px,5vw,29px);box-shadow:inset 0 -3px #111a35}.tile.wall{background:linear-gradient(135deg,#566b91,#35466c)}.tile.star{background:#66532c}.tile.player{background:#146e70;outline:2px solid #7fffe0}.tile.goal{background:#4c397a}.controls{display:grid;grid-template-columns:repeat(3,58px);justify-content:center;gap:7px;margin:15px auto}.controls button,.actions button{border:0;border-radius:12px;padding:12px;background:#5369a5;color:white;font-size:20px;font-weight:bold;cursor:pointer;box-shadow:0 4px #28365e}.controls button:active,.actions button:active{transform:translateY(3px);box-shadow:none}.controls .blank{visibility:hidden}.actions{display:flex;justify-content:center;gap:9px;flex-wrap:wrap}.actions button{font-size:14px;padding:11px 17px;background:#13a98b;color:#071e2b}.message{min-height:45px;text-align:center;color:#ffe49a;font-weight:bold;margin:12px 0}.instructions{background:#202b50;border:1px solid #526493;border-radius:14px;padding:13px;color:#d8e0f8;font-size:13px;line-height:1.9}.instructions strong{color:#8df4d2}@media(min-width:600px){.board{gap:7px;padding:11px}.tile{font-size:30px}}
+</style>
+</head>
+<body><main class="wrap">
+<header class="top"><a href="../index.html">← الرئيسية</a><b>OSTORA GAMES 🎮</b></header>
+<section class="hero"><div style="font-size:42px">🚀 ⭐ 🪐</div><h1>مغامرة جمع النجوم</h1><p>قد مركبتك، اجمع النجوم، وتفادى الصخور!</p></section>
+<section class="hud" aria-live="polite"><div class="stat"><b id="score">0</b><span>النقاط</span></div><div class="stat"><b id="level">1</b><span>المرحلة</span></div><div class="stat"><b id="best">0</b><span>أفضل نتيجة</span></div></section>
+<div id="board" class="board" role="grid" aria-label="ساحة اللعبة"></div>
+<div class="controls" aria-label="أزرار الحركة"><span class="blank"></span><button data-dir="up" aria-label="أعلى">⬆️</button><span class="blank"></span><button data-dir="left" aria-label="يسار">⬅️</button><button data-dir="down" aria-label="أسفل">⬇️</button><button data-dir="right" aria-label="يمين">➡️</button></div>
+<p id="message" class="message" role="status" aria-live="polite">اجمع ⭐ كلها للوصول إلى بوابة المرحلة!</p>
+<div class="actions"><button id="restart">إعادة اللعب ↻</button><button id="sound" aria-pressed="false">🔊 الصوت: متوقف</button></div>
+<section class="instructions"><strong>طريقة اللعب:</strong> حرّك المركبة بالأسهم على الشاشة أو بأسهم لوحة المفاتيح. اجمع النجوم الذهبية، لا تصطدم بالصخور 🪨، ثم ادخل البوابة 🌀. كل مرحلة أصعب من السابقة وتمنحك نقاطًا أكثر. تقدمك وأفضل نتيجة يُحفظان على جهازك.</section>
+</main>
+<script>
+(()=>{"use strict";
+const N=8,board=document.getElementById("board"),scoreEl=document.getElementById("score"),levelEl=document.getElementById("level"),bestEl=document.getElementById("best"),message=document.getElementById("message");
+let player=0,score=0,level=1,stars=new Set(),walls=new Set(),goal=63,locked=false,sound=false;
+let best=Number(localStorage.getItem("ostoragames-star-best")||0);bestEl.textContent=best;
+const rand=(max)=>Math.floor(Math.random()*max);
+function cell(){let x;do{x=rand(64)}while(x===player||x===goal||stars.has(x)||walls.has(x));return x}
+function setup(){player=0;goal=63;stars=new Set();walls=new Set();let count=Math.min(4+level,10),rocks=Math.min(5+level,15);while(stars.size<count)stars.add(cell());while(walls.size<rocks){let x=cell();if(Math.abs(x%8-player%8)+Math.abs(Math.floor(x/8)-Math.floor(player/8))>1)walls.add(x)};draw()}
+function draw(){board.replaceChildren();for(let i=0;i<64;i++){let t=document.createElement("div");t.className="tile";t.setAttribute("role","gridcell");if(walls.has(i)){t.classList.add("wall");t.textContent="🪨"}else if(stars.has(i)){t.classList.add("star");t.textContent="⭐"}else if(i===goal){t.classList.add("goal");t.textContent="🌀"}else if(i===player){t.classList.add("player");t.textContent="🚀"}else{t.textContent="·";t.style.color="#8190b7"}if(i===player){t.classList.add("player");t.textContent="🚀"}board.append(t)}scoreEl.textContent=score;levelEl.textContent=level;bestEl.textContent=best}
+function move(dir){if(locked)return;let x=player%8,y=Math.floor(player/8);if(dir==="up")y--;if(dir==="down")y++;if(dir==="left")x--;if(dir==="right")x++;if(x<0||x>=8||y<0||y>=8){message.textContent="🚧 لا يمكنك الخروج من ساحة اللعب!";return}let next=y*8+x;if(walls.has(next)){message.textContent="💥 اصطدمت بصخرة! جرّب طريقًا آخر.";return}player=next;if(stars.has(player)){stars.delete(player);score+=10+level;message.textContent="✨ رائع! جمعت نجمة وربحت "+(10+level)+" نقطة.";if(sound)beep(660)}else message.textContent="واصل التقدم نحو النجوم والبوابة!";if(player===goal){if(stars.size){message.textContent="🌀 البوابة تنتظر! اجمع كل النجوم أولًا."}else{score+=25*level;level++;message.textContent="🏆 ممتاز! فتحت المرحلة التالية. استعد لتحدٍّ أصعب!";setup();}}if(score>best){best=score;localStorage.setItem("ostoragames-star-best",String(best))}draw()}
+function beep(f){try{let c=new(window.AudioContext||window.webkitAudioContext)(),o=c.createOscillator(),g=c.createGain();o.frequency.value=f;g.gain.value=.07;o.connect(g);g.connect(c.destination);o.start();o.stop(c.currentTime+.09)}catch(e){}}
+document.querySelectorAll("[data-dir]").forEach(b=>b.addEventListener("click",()=>move(b.dataset.dir)));
+document.addEventListener("keydown",e=>{let map={ArrowUp:"up",ArrowDown:"down",ArrowLeft:"left",ArrowRight:"right",w:"up",s:"down",a:"left",d:"right"};if(map[e.key]){e.preventDefault();move(map[e.key])}});
+document.getElementById("restart").addEventListener("click",()=>{score=0;level=1;message.textContent="بدأت مغامرة جديدة! اجمع النجوم.";setup()});
+document.getElementById("sound").addEventListener("click",e=>{sound=!sound;e.currentTarget.textContent=sound?"🔊 الصوت: يعمل":"🔊 الصوت: متوقف";e.currentTarget.setAttribute("aria-pressed",String(sound));if(sound)beep(520)});
+setup();
+})();
+</script></body></html>
