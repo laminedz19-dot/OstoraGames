@@ -38,6 +38,15 @@ jobs:
         with:
           gradle-version: "8.9"
 
+      - name: Verify Android WebView and print controls
+        run: |
+          test -f app/src/main/AndroidManifest.xml
+          test -f app/src/main/java/dz/ostoragames/app/MainActivity.kt
+          grep -q 'loadUrl("file:///android_asset/index.html")' app/src/main/java/dz/ostoragames/app/MainActivity.kt
+          grep -q 'webView.reload()' app/src/main/java/dz/ostoragames/app/MainActivity.kt
+          grep -q 'printButton.isEnabled = newProgress >= 100' app/src/main/java/dz/ostoragames/app/MainActivity.kt
+          grep -q 'createPrintDocumentAdapter(documentTitle)' app/src/main/java/dz/ostoragames/app/MainActivity.kt
+          grep -q 'android:supportsRtl="true"' app/src/main/AndroidManifest.xml
       - name: Build debug APK
         run: gradle --no-daemon :app:assembleDebug
 
