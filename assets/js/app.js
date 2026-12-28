@@ -34,9 +34,9 @@
      const launch=document.createElement("a");launch.className="primary-link";
      launch.href="games/segment-"+item.id+".html";
      launch.textContent="ابدأ الأنشطة الـ22 ←";resourceGrid.append(launch);
-   } else if(selectedLevel===2 && item.id===1){
+   } else if(selectedLevel===2 && (item.id===1 || item.id===2)){
      const launch=document.createElement("a");launch.className="primary-link";
-     launch.href="games/grade2-segment-1.html";
+     launch.href="games/grade2-segment-"+item.id+".html";
      launch.textContent="ابدأ الأنشطة الـ22 ←";resourceGrid.append(launch);
    } else {
      const note=document.createElement("p");note.className="muted";
