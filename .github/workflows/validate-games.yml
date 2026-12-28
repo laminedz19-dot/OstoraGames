@@ -37,6 +37,7 @@ jobs:
           node --check assets/js/grade3-segment4-games.js
           node --check assets/js/grade3-segment5-games.js
           node --check assets/js/grade3-segment6-games.js
+          node --check assets/js/grade3-segment7-games.js
       - name: Validate curriculum catalog
         run: |
           node - <<'NODE'
@@ -499,6 +500,39 @@ jobs:
             if (!html.includes('id="' + match[1] + '"')) throw new Error('Missing DOM id: ' + match[1]);
           }
           console.log('Grade 3 segment 6: 22 translation activities validated.');
+          NODE
+      - name: Validate grade 3 segment 7 proportionality and statistics game page
+        run: |
+          test -f games/grade3-segment-7.html
+          node - <<'NODE'
+          const fs = require('fs');
+          const js = fs.readFileSync('assets/js/grade3-segment7-games.js', 'utf8');
+          const html = fs.readFileSync('games/grade3-segment-7.html', 'utf8');
+          for (const id of ['game-list','play-area','game-number','active-title','back-list','score','best-score','round','game-instruction','prompt','answer-area','feedback','hint','next']) {
+            if (!html.includes('id="' + id + '"')) throw new Error('Grade 3 segment 7 page missing DOM id: ' + id);
+          }
+          const match = js.match(/const G=(\[[\s\S]*?\]),\$=/);
+          if (!match) throw new Error('Grade 3 segment 7 bank could not be parsed.');
+          const games = JSON.parse(match[1]);
+          if (games.length !== 22) throw new Error('Grade 3 segment 7 must contain 22 activities.');
+          games.forEach((game, index) => {
+            if (!game.name || !game.prompt || !game.hint || !Array.isArray(game.choices) ||
+                game.choices.length < 3 || !game.choices.includes(game.answer)) {
+              throw new Error('Grade 3 segment 7 activity ' + (index + 1) + ' has invalid answer data.');
+            }
+          });
+          const byName = Object.fromEntries(games.map(game => [game.name, game]));
+          if (byName['السرعة المتوسطة'].answer !== '60 km/h' ||
+              byName['تحويل km/h إلى m/s'].answer !== '10 m/s' ||
+              byName['تحويل m/s إلى km/h'].answer !== '18 km/h' ||
+              byName['المتوسط الحسابي'].answer !== '7,5' ||
+              byName['مجموع التواترات'].answer !== '1') {
+            throw new Error('Grade 3 segment 7 proportionality/statistics answer checks failed.');
+          }
+          for (const match of js.matchAll(/\$\(["']([^"']+)["']\)/g)) {
+            if (!html.includes('id="' + match[1] + '"')) throw new Error('Missing DOM id: ' + match[1]);
+          }
+          console.log('Grade 3 segment 7: 22 proportionality and statistics activities validated.');
           NODE
       - name: Validate structured activity banks
         run: |
