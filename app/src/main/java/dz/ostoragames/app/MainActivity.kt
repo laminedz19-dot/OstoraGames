@@ -1,6 +1,7 @@
 package dz.ostoragames.app
 
 import android.app.Activity
+import android.content.res.ColorStateList
 import android.content.Intent
 import android.os.Bundle
 import android.print.PrintAttributes
@@ -59,6 +60,8 @@ class MainActivity : Activity() {
         pageProgress = ProgressBar(this, null, android.R.attr.progressBarStyleHorizontal).apply {
             max = 100
             progress = 0
+            progressTintList = ColorStateList.valueOf(0xFF9B7BFF.toInt())
+            progressBackgroundTintList = ColorStateList.valueOf(0xFF393451.toInt())
             visibility = View.GONE
             contentDescription = getString(R.string.page_loading_description)
         }
