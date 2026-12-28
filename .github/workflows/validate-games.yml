@@ -774,6 +774,35 @@ jobs:
           }
           console.log('Grade 4 segment 7: 22 rotation and solid geometry activities validated.');
           NODE
+      - name: Validate grade 2 to 4 segment navigation
+        run: |
+          node - <<'NODE'
+          const fs = require('fs');
+          const app = fs.readFileSync('assets/js/app.js', 'utf8');
+          for (const level of [2, 3, 4]) {
+            const route = 'games/grade' + level + '-segment-"+item.id+".html';
+            if (!app.includes(route)) {
+              throw new Error('Grade ' + level + ' catalog must route each segment to its matching game page.');
+            }
+            for (let segment = 1; segment <= 7; segment++) {
+              const page = 'games/grade' + level + '-segment-' + segment + '.html';
+              const script = 'assets/js/grade' + level + '-segment' + segment + '-games.js';
+              if (!fs.existsSync(page) || !fs.existsSync(script)) {
+                throw new Error('Missing game page or script for grade ' + level + ', segment ' + segment + '.');
+              }
+              const html = fs.readFileSync(page, 'utf8');
+              if (!html.includes('../assets/js/grade' + level + '-segment' + segment + '-games.js')) {
+                throw new Error('Game page does not load its matching script: ' + page);
+              }
+              const js = fs.readFileSync(script, 'utf8');
+              const match = js.match(/const G=(\[[\s\S]*?\]),\$=/);
+              if (!match || JSON.parse(match[1]).length !== 22) {
+                throw new Error('Expected 22 activities in grade ' + level + ', segment ' + segment + '.');
+              }
+            }
+          }
+          console.log('All 21 grade 2–4 game routes, page/script pairs, and 22-activity banks validated.');
+          NODE
       - name: Validate structured activity banks
         run: |
           node - <<'NODE'
