@@ -631,7 +631,7 @@ jobs:
               byName['فرق مربعين'].answer !== 'x² − 9' ||
               byName['حل معادلة جداء'].answer !== 'x = 3 أو x = −1' ||
               byName['متراجحة بمعامل سالب'].answer !== 'x > −4' ||
-              byName['حل متباينة بسيطة'].answer !== 'x > 5') {
+              byName['متراجحة بمعامل موجب'].answer !== 'x ≤ 4') {
             throw new Error('Grade 4 segment 3 algebra/equation answer checks failed.');
           }
           for (const match of js.matchAll(/\$\(["']([^"']+)["']\)/g)) {
